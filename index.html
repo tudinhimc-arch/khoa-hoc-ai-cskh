@@ -1,0 +1,1625 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Khoá học Trợ lý AI CSKH</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: khoá học nhiều bài, bản đồ khoá học bên trái, mỗi phần mở dần từng màn bằng nút Tiếp tục. Bản v3: Bài 1 tách 2 phần, có ảnh chụp thật */
+/* Một giao diện sáng duy nhất theo màu anh Tú chọn: nền trắng, xanh rgb(29,155,240) và vàng rgb(255,205,84) */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --ink: #14212b;
+  --muted: #536471;
+  --line: #d9e6f0;
+  --accent: rgb(29, 155, 240);
+  --accent-text: #0a6fb5;
+  --accent-soft: #e8f5fe;
+  --accent-ink: #ffffff;
+  --gold: rgb(255, 205, 84);
+  --gold-soft: #fff6dc;
+  --gold-ink: #5c4300;
+  --ok-bg: #e3f3dc;
+  --ok-ink: #1d3a12;
+  --err-bg: #fbe3e3;
+  --err-ink: #7a1616;
+  --f-display: "Lexend", "Segoe UI", Arial, sans-serif;
+  --f-body: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.65 var(--f-body); }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.25; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(27px, 4.5vw, 36px); }
+h3 { font-size: 20px; padding-left: 12px; border-left: 4px solid var(--accent); }
+h4 { font: 600 16px/1.35 var(--f-display); margin: 0; }
+p { margin: 0; }
+a { color: var(--accent-text); }
+code { font-family: var(--f-mono); font-size: .86em; background: var(--gold-soft); padding: 1px 6px; border-radius: 4px; word-break: break-word; }
+button { font-family: var(--f-body); }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.nho { font-size: 14px; color: var(--muted); }
+.nut { display: inline-block; font-weight: 600; font-size: .92em; background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 4px; padding: 0 7px; }
+ul.gon, ol.gon { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+
+/* Khung */
+.khung { display: grid; grid-template-columns: 280px minmax(0, 720px); column-gap: 48px; justify-content: center; align-items: start; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 72px; }
+@media (max-width: 1000px) { .khung { grid-template-columns: minmax(0, 720px); row-gap: 24px; } }
+
+/* Bản đồ khoá học */
+.bando { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); display: grid; gap: 14px; }
+@media (max-width: 1000px) { .bando { position: static; border: 1px solid var(--line); border-radius: 10px; padding: 14px; } }
+.bando .nhan { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--accent-text); }
+.bando .ten { font: 700 19px/1.3 var(--f-display); margin-top: 4px; }
+.tiendo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.thanh { height: 7px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.thanh i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s; }
+.chang { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--muted); padding: 6px 12px 2px; }
+.dsbai { display: grid; gap: 2px; }
+.dsbai a { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; padding: 8px 12px 8px 9px; border-left: 3px solid transparent; border-radius: 0 6px 6px 0; text-decoration: none; color: var(--ink); font-size: 15px; line-height: 1.35; }
+.dsbai a:hover { background: var(--accent-soft); }
+.dsbai a .so { font-family: var(--f-display); font-weight: 700; color: var(--muted); }
+.dsbai a.xong .so { color: var(--accent-text); }
+.dsbai a.dang { background: var(--accent-soft); border-left-color: var(--accent); font-weight: 600; }
+.dsbai a.dang .so { color: var(--accent-text); }
+
+/* Bài */
+.bai { display: none; gap: 22px; min-width: 0; }
+.bai.mo { display: grid; }
+.dau-bai { display: grid; gap: 10px; }
+.dau-bai .nhan { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--accent-text); }
+.man { display: none; gap: 14px; padding-top: 22px; border-top: 1px solid var(--line); min-width: 0; }
+.man.hien { display: grid; }
+.man:first-of-type { border-top: 0; padding-top: 0; }
+.man > p, .man > ul, .man > ol { max-width: 66ch; }
+.ketqua { background: var(--gold-soft); border: 2px solid var(--gold); border-radius: 10px; padding: 16px 18px; }
+.ketqua b { color: var(--gold-ink); }
+.note { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 15px; }
+.note.warn { border-left-color: var(--gold); background: var(--gold-soft); color: var(--gold-ink); }
+.nhan-muc { font-weight: 700; }
+.tiep { display: flex; justify-content: flex-end; }
+.btn { font-weight: 700; font-size: 15px; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px; padding: 10px 20px; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn:hover { filter: brightness(.94); }
+.btn.vien { background: var(--bg); color: var(--accent-text); border: 1.5px solid var(--accent); }
+
+/* Câu lệnh */
+.lenh { border: 1.5px solid var(--accent); border-radius: 10px; overflow: hidden; min-width: 0; }
+.lenh .dau { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; background: var(--accent-soft); padding: 7px 8px 7px 14px; font-size: 13px; font-weight: 700; color: var(--accent-text); }
+.lenh button { font-weight: 600; font-size: 13px; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+.lenh pre { margin: 0; padding: 12px 14px; font: 14px/1.6 var(--f-body); white-space: pre-wrap; word-break: break-word; }
+
+/* Thẻ lật */
+.hai { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.lat { background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: 16px; min-height: 170px; cursor: pointer; text-align: left; color: var(--ink); font-size: 15px; line-height: 1.5; display: grid; }
+.lat:hover { border-color: var(--accent); }
+.lat .truoc { display: grid; place-content: center; gap: 6px; text-align: center; }
+.lat .truoc b { font: 600 17px/1.3 var(--f-display); }
+.lat .truoc span { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--accent-text); }
+.lat .sau { display: none; gap: 8px; align-content: start; }
+.lat .sau b { font-family: var(--f-display); }
+.lat[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 500; }
+.lat[aria-pressed="true"] .truoc { display: none; }
+.lat[aria-pressed="true"] .sau { display: grid; }
+.the { border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 8px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.the.cam { border-top-color: var(--gold); }
+
+/* Công thức */
+.congthuc { display: grid; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.congthuc div { display: grid; grid-template-columns: 30px 110px minmax(0, 1fr); gap: 10px; padding: 9px 14px; border-top: 1px solid var(--line); }
+.congthuc div:first-child { border-top: 0; }
+.congthuc .s { font: 700 18px/1.35 var(--f-display); color: var(--accent-text); }
+@media (max-width: 520px) { .congthuc div { grid-template-columns: 30px minmax(0, 1fr); } .congthuc div span:last-child { grid-column: 2; } }
+
+/* Bảng */
+.bang { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--accent-soft); font-weight: 600; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
+.dapan { border: 1px dashed var(--gold); background: var(--gold-soft); border-radius: 8px; padding: 12px 14px; display: grid; gap: 10px; }
+.dapan .tde { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--gold-ink); }
+.dapan table { background: var(--bg); font-size: 14px; }
+.cay { font-family: var(--f-mono); font-size: 13px; line-height: 1.7; white-space: pre; margin: 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+
+/* Ôn tập */
+.ontap { display: grid; gap: 20px; }
+.ontap fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; min-width: 0; }
+.ontap legend { font-weight: 600; padding: 0 0 6px; }
+.ontap legend i { font-weight: 400; color: var(--muted); }
+.ontap label { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.ontap label:hover { background: var(--accent-soft); }
+.ontap input { width: 17px; height: 17px; margin-top: 4px; accent-color: var(--accent); }
+.phanhoi { font-size: 14px; padding: 6px 10px; border-radius: 6px; }
+.phanhoi.dung { background: var(--ok-bg); color: var(--ok-ink); }
+.phanhoi.sai { background: var(--err-bg); color: var(--err-ink); }
+.hanhdong { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+
+/* Thẻ nhớ */
+.thenho { border: 2px solid var(--accent); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; }
+.thenho div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; padding-top: 10px; border-top: 1px dashed var(--gold); }
+.thenho div:first-of-type { border-top: 0; padding-top: 0; }
+.thenho b { font-family: var(--f-display); }
+@media (max-width: 520px) { .thenho div { grid-template-columns: 1fr; gap: 2px; } }
+
+footer.cuoi { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+/* Ảnh chụp màn hình */
+.anh { margin: 0; display: grid; gap: 8px; }
+.anh a { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #0b0b0b; }
+.anh img { display: block; width: 100%; height: auto; }
+.anh.nho-anh { max-width: 420px; }
+.anh figcaption { font-size: 14px; color: var(--muted); }
+.chu-so { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+.chu-so li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; align-items: start; }
+.chu-so li > span:first-child { display: inline-grid; place-content: center; width: 22px; height: 22px; border-radius: 50%; background: rgb(230, 30, 30); color: #fff; font: 700 12px/1 var(--f-display); margin-top: 2px; }
+
+/* Bước làm */
+.buoc { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: b; }
+.buoc > li { counter-increment: b; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; align-items: start; }
+.buoc > li::before { content: counter(b); display: grid; place-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 14px/1 var(--f-display); }
+.thay { border-left: 4px solid #3aa655; background: var(--ok-bg); color: var(--ok-ink); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 15px; }
+.neu { border-left: 4px solid var(--gold); background: var(--gold-soft); color: var(--gold-ink); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 15px; }
+.thay > b:first-child, .neu > b:first-child { display: block; margin-bottom: 2px; }
+.chot { border: 2px solid var(--accent); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; }
+.chot .tde { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--accent-text); }
+
+/* Logo và ảnh bìa */
+.logo-doi { display: flex; align-items: center; gap: 12px; margin: 10px 0 8px; }
+.logo-doi img { height: 56px; width: auto; display: block; }
+.logo-doi span { font: 600 20px/1 var(--f-display); color: var(--muted); }
+.thumb { margin: 6px 0 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+.thumb img { display: block; width: 100%; height: auto; }
+
+/* Bài sắp có */
+.dsbai .khoa { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; padding: 8px 12px 8px 9px; font-size: 15px; line-height: 1.35; color: var(--muted); }
+.dsbai .khoa .so { font-family: var(--f-display); font-weight: 700; }
+.dsbai .khoa small { display: block; font-size: 12px; }
+
+/* Mục bấm để xem (sự cố thường gặp, đáp án) */
+.hoi { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.hoi details { border-top: 1px solid var(--line); }
+.hoi details:first-child { border-top: 0; }
+.hoi summary { cursor: pointer; padding: 11px 14px; font-weight: 600; list-style-position: inside; }
+.hoi summary:hover { background: var(--accent-soft); }
+.hoi details[open] summary { background: var(--accent-soft); }
+.hoi details > div { padding: 10px 14px 14px; display: grid; gap: 8px; font-size: 15px; }
+details.dapan-an { border: 1.5px dashed var(--gold); background: var(--gold-soft); border-radius: 10px; }
+details.dapan-an summary { cursor: pointer; padding: 11px 14px; font-weight: 700; color: var(--gold-ink); }
+details.dapan-an > div { padding: 0 14px 14px; display: grid; gap: 10px; }
+details.dapan-an table { background: var(--bg); font-size: 14px; }
+
+/* Ô dán tổng kết */
+.o-dan { width: 100%; min-height: 180px; font: 15px/1.6 var(--f-body); padding: 12px 14px; border: 1.5px solid var(--accent); border-radius: 10px; resize: vertical; color: var(--ink); }
+.btn[disabled] { background: var(--line); color: var(--muted); cursor: not-allowed; filter: none; }
+
+/* Pop-up chúc mừng */
+dialog.chuc-mung { border: 0; border-radius: 16px; padding: 28px 26px 22px; width: min(440px, calc(100vw - 32px)); text-align: center; color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+#phao { position: fixed; inset: 0; width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; pointer-events: none; }
+dialog.chuc-mung .xem-them { font-size: 15px; text-align: left; margin: -4px 0 18px; overflow-wrap: anywhere; }
+dialog.chuc-mung::backdrop { background: rgba(20, 33, 43, .55); }
+dialog.chuc-mung img { width: 190px; height: auto; display: block; margin: 0 auto 8px; }
+dialog.chuc-mung h2 { font-size: 23px; margin-bottom: 14px; }
+dialog.chuc-mung .goi-mo { background: var(--gold-soft); border: 1.5px dashed var(--gold); border-radius: 10px; padding: 12px 14px; color: var(--gold-ink); font-size: 15px; text-align: left; display: grid; gap: 4px; margin-bottom: 18px; }
+
+/* Theme Giáng Sinh: tự bật 1/12 đến 6/1 (giống app Sổ tay), hết mùa tự về màu xanh vàng */
+html.noel {
+  --accent: #1f7a4a; --accent-text: #17603a; --accent-soft: #e9f5ee;
+  --line: #dbe9df; --gold: #e3b23c; --gold-soft: #fdf5e1; --gold-ink: #5a3e00;
+  --noel-do: #c8102e; --noel-thong: #134e32;
+}
+html.noel body { background: #fbfdfb; }
+.day-den { display: none; }
+html.noel body { position: relative; }
+html.noel .day-den { display: block; position: absolute; inset: 0 0 auto 0; height: 34px; z-index: 5; pointer-events: none; overflow: hidden;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='16'%3E%3Cpath d='M0 3 Q22 17 44 3' fill='none' stroke='%23324034' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x 0 0 / 44px 16px; }
+html.noel .day-den i { position: absolute; top: 9px; width: 10px; height: 15px; margin-left: -5px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; background: var(--c); box-shadow: 0 0 8px 2px var(--c); animation: nhay 1.6s ease-in-out infinite; }
+html.noel .day-den i::before { content: ""; position: absolute; top: -4px; left: 2px; width: 6px; height: 5px; border-radius: 1px; background: #4a564c; }
+@keyframes nhay { 0%, 100% { opacity: 1; } 50% { opacity: .35; box-shadow: none; } }
+html.noel .khung { padding-top: 46px; }
+.logo-hang { display: flex; align-items: flex-end; gap: 6px; }
+.cay-thong { display: none; }
+html.noel .cay-thong { display: block; width: 62px; height: 72px; margin-bottom: 4px; background: url(data:image/webp;base64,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) center bottom / contain no-repeat; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .3)); }
+html.noel .btn:not(.vien):not([disabled]) { background: var(--noel-do); }
+html.noel .btn.vien { color: var(--noel-do); border-color: var(--noel-do); }
+html.noel .bando { background: linear-gradient(170deg, #17603a, var(--noel-thong)); color: #fff; border-radius: 14px; padding: 18px 14px; box-shadow: 0 10px 30px rgba(19, 78, 50, .25); }
+html.noel .bando .nhan { color: #f5d77a; }
+html.noel .logo-doi { background: #fff; border-radius: 10px; padding: 8px 12px; width: fit-content; }
+html.noel .tiendo { color: #cfe8d8; }
+html.noel .thanh { background: rgba(255, 255, 255, .2); }
+html.noel .thanh i { background: var(--gold); }
+html.noel .chang { color: #a9d6b9; }
+html.noel .dsbai a { color: #fff; }
+html.noel .dsbai a:hover { background: rgba(255, 255, 255, .1); }
+html.noel .dsbai a .so { color: #a9d6b9; }
+html.noel .dsbai a.xong .so, html.noel .dsbai a.dang .so { color: #f5d77a; }
+html.noel .dsbai a.dang { background: rgba(255, 255, 255, .14); border-left-color: var(--gold); }
+html.noel .dsbai .khoa { color: #a9d6b9; }
+html.noel .bando .nho { color: #cfe8d8; }
+html.noel .bando .nut, html.noel .bando code { color: var(--ink); }
+html.noel h3 { border-left-color: var(--noel-do); }
+html.noel .buoc > li::before { background: var(--noel-do); }
+html.noel dialog.chuc-mung { border-top: 6px solid var(--noel-do); }
+html.noel dialog.chuc-mung h2::after { content: " 🎄"; }
+.tuyet { position: fixed; inset: 0; pointer-events: none; z-index: 4; overflow: hidden; }
+.tuyet i { position: absolute; top: -12px; border-radius: 50%; background: #a9cbe0; box-shadow: 0 0 4px rgba(120, 170, 205, .7); opacity: .75; animation: roi linear infinite; }
+@keyframes roi { to { transform: translate3d(var(--lech, 30px), 105vh, 0); } }
+@media (prefers-reduced-motion: reduce) { .tuyet { display: none; } html.noel .day-den i { animation: none; } }
+
+@media print {
+  .khung { display: block; padding: 0; }
+  .bando { position: static; break-after: page; }
+  .bai { display: grid !important; break-before: page; }
+  .man { display: grid !important; }
+  .tiep, .hanhdong, .lenh button, .phanhoi, .tuyet, .day-den { display: none !important; }
+  html.noel .bando { background: none; color: inherit; box-shadow: none; }
+  .lat { min-height: 0; }
+  .lat .truoc { display: grid !important; text-align: left; place-content: start; }
+  .lat .truoc span { display: none; }
+  .lat .sau { display: grid !important; }
+  .lenh, .dapan, .the, .lat, .thenho, .ontap fieldset, .congthuc { break-inside: avoid; }
+  details > div { display: grid !important; }
+  a { color: inherit; text-decoration: none; }
+}
+@page { size: A4; margin: 14mm 13mm; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .thanh i { transition: none; } }
+</style>
+<script>
+(function () { var d = new Date(), m = d.getMonth() + 1, n = d.getDate();
+  if (m === 12 || (m === 1 && n <= 6)) document.documentElement.classList.add('noel'); })();
+</script>
+
+<div class="khung">
+
+<aside class="bando" aria-label="Bản đồ khoá học">
+  <div>
+    <span class="nhan">Phúc Long × Google Antigravity</span>
+    <div class="logo-hang"><div class="logo-doi"><img src="anh-khoa-hoc/logo-phuc-long.png" alt="Logo Phúc Long"><span aria-hidden="true">×</span><img src="anh-khoa-hoc/logo-antigravity.png" alt="Logo Google Antigravity"></div><span class="cay-thong" aria-hidden="true"></span></div>
+    <div class="ten">Trợ lý AI cho CSKH</div>
+  </div>
+  <div class="tiendo"><div class="thanh"><i id="thanh-khoa"></i></div><span id="so-khoa">0/8 phần</span></div>
+  <nav class="dsbai" id="dsbai">
+    <div class="chang">Bài 1 · Sẵn sàng</div>
+    <a href="#bai-1-1" data-bai="1-1"><span class="so">1</span><span>Cài Antigravity lên máy</span></a>
+    <a href="#bai-1-2" data-bai="1-2"><span class="so">2</span><span>Phiên làm việc đầu tiên</span></a>
+    <div class="chang">Bài 2 · Trợ lý văn thư</div>
+    <a href="#bai-2-1" data-bai="2-1"><span class="so">3</span><span>Sắp xếp và đọc hàng loạt file</span></a>
+    <a href="#bai-2-2" data-bai="2-2"><span class="so">4</span><span>Tạo thư mời hàng loạt và kiểm kết quả</span></a>
+    <div class="chang">Bài 3 · Dạy AI hiểu hàng hoá</div>
+    <a href="#bai-3-1" data-bai="3-1"><span class="so">5</span><span>Cho AI tự học quy luật hàng hoá</span></a>
+    <a href="#bai-3-2" data-bai="3-2"><span class="so">6</span><span>Làm báo giá cho KD và sửa theo ý mình</span></a>
+    <a href="#bai-3-3" data-bai="3-3"><span class="so">7</span><span>Nhờ AI soát lỗi file của mình</span></a>
+    <a href="#bai-3-4" data-bai="3-4"><span class="so">8</span><span>Dạy AI ghi nhớ</span></a>
+    <div class="chang">Sắp có</div>
+    <div class="khoa"><span class="so">·</span><span>Thực hành</span></div>
+  </nav>
+  <p class="nho">Phần học xong có dấu tích. Tiến độ được lưu trên trình duyệt của máy bạn.</p>
+  <p class="nho">Chữ <span class="nut">nền vàng</span> là chữ tiếng Anh đúng như trên màn hình. Nghĩa tiếng Việt nằm trong ngoặc ngay sau.</p>
+</aside>
+
+<main>
+
+<!-- BÀI 1 · PHẦN 1 -->
+<article class="bai" id="bai-1-1" data-bai="1-1">
+  <header class="dau-bai"><span class="nhan">Bài 1 · Phần 1 · khoảng 15 phút</span><h1>Cài Antigravity lên máy</h1>
+    <div class="tiendo"><div class="thanh"><i data-thanh-bai></i></div><span data-so-man></span></div>
+    <figure class="thumb"><img src="anh-khoa-hoc/thumb-1-1.jpg" alt="Ảnh minh hoạ: nhóm người tiền sử ngồi quanh đống lửa, nghĩ về AI và Google Antigravity" width="1440" height="804"></figure></header>
+
+  <section class="man">
+    <div class="ketqua"><b>Sau phần này bạn có:</b>
+      <ul class="gon" style="margin-top:6px">
+        <li>Thư mục <code>AI-CSKH</code> trên màn hình Desktop, bên trong có file bài tập.</li>
+        <li>Phần mềm trợ lý AI tên Antigravity, đã đăng nhập bằng Gmail của bạn.</li>
+      </ul>
+    </div>
+    <p>Bạn làm đúng thứ tự từng màn. Mỗi bước có ảnh chụp thật, khung đỏ trong ảnh là chỗ cần bấm.</p>
+  </section>
+
+  <section class="man">
+    <h3>Trợ lý AI trong máy khác gì AI trên web?</h3>
+    <p>Đoán trước câu trả lời, rồi bấm vào từng thẻ để lật.</p>
+    <div class="hai">
+      <button type="button" class="lat" aria-pressed="false"><span class="truoc"><b>AI chat trên web làm được gì?</b><span>Bấm để lật</span></span><span class="sau"><b>AI chat trên web</b><span>Trả lời câu hỏi, viết chữ, đọc file bạn tải lên từng lần. File có hàng nghìn dòng thì dễ bỏ sót. Kết quả chỉ nằm trong khung chat.</span></span></button>
+      <button type="button" class="lat" aria-pressed="false"><span class="truoc"><b>Antigravity làm được thêm gì?</b><span>Bấm để lật</span></span><span class="sau"><b>Trợ lý AI trong máy (Agent)</b><span>Tự mở thư mục bạn chỉ định, đọc nhiều file, xử lý đủ từng dòng, rồi lưu file Excel kết quả. Trước khi làm việc quan trọng, nó hỏi ý bạn.</span></span></button>
+    </div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 1. Tạo thư mục làm việc trên Desktop</h3>
+    <p><span class="nhan-muc">Việc này là gì?</span> Bạn tạo một thư mục riêng cho trợ lý AI. Trợ lý chỉ làm việc trong thư mục này, không đụng vào file thật bạn dùng hằng ngày.</p>
+    <ol class="buoc">
+      <li><span>Tạo thư mục <code>AI-CSKH</code> trên Desktop.</span></li>
+      <li><span>Mở thư mục vừa tạo, tạo thư mục <code>DAU-VAO</code> (đầu vào) bên trong.</span></li>
+    </ol>
+    <div class="thay"><b>Bạn sẽ thấy</b>Trên Desktop có thư mục <code>AI-CSKH</code>. Mở ra thấy một thư mục trống tên <code>DAU-VAO</code>.</div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 2. Tải file bài tập vào thư mục DAU-VAO</h3>
+    <p><span class="nhan-muc">Việc này là gì?</span> Bạn tải file đã được chuẩn bị sẵn. File sẽ được dùng trong bài học.</p>
+    <ol class="buoc">
+      <li><span>Tải file ở link sau: <a href="https://docs.google.com/spreadsheets/d/1aq2sSpMHVdSlv_qE61ocZhHLpdyGe1jX/edit?usp=drive_link&amp;ouid=111810523428183927450&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener"><b>File bài tập Bài 1</b></a>. Trên trang mở ra, bấm <span class="nut">File</span> (Tệp) › <span class="nut">Download</span> (Tải xuống) › <span class="nut">Microsoft Excel (.xlsx)</span>.</span></li>
+      <li><span>Copy file vừa tải vào thư mục <code>DAU-VAO</code> mới tạo. Không đổi tên file.</span></li>
+    </ol>
+    <div class="thay"><b>Bạn sẽ thấy</b>Trong thư mục <code>DAU-VAO</code> có file <code>Đơn lọc F8_LM -260824-Lọc TL .xlsx</code>.</div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 3. Tải phần mềm Antigravity</h3>
+    <p>Antigravity là phần mềm trợ lý AI của Google. Bạn đang sử dụng gói miễn phí. Máy cần Windows 10 hoặc 11.</p>
+    <ol class="buoc">
+      <li><span>Mở trang <a href="https://antigravity.google/download" target="_blank" rel="noopener">antigravity.google/download</a>.</span></li>
+      <li><span>Kiểm tra nút <span class="nut">Windows</span> đang được chọn (nút nền đen).</span></li>
+      <li><span>Ở mục <b>Antigravity App</b>, bấm nút <span class="nut">Download for x64</span> (Tải bản x64).</span></li>
+    </ol>
+    <figure class="anh"><a href="anh-khoa-hoc/b1-01.png" target="_blank" rel="noopener"><img src="anh-khoa-hoc/b1-01.png" alt="Trang tải Antigravity, khung đỏ ở nút Download for x64" loading="lazy"></a>
+      <figcaption>Bấm vào ảnh để xem to hơn.</figcaption></figure>
+    <div class="neu"><b>Không bấm nhầm</b>Không chọn <b>Download for ARM64</b>, cũng không dùng phần <b>Antigravity CLI</b> ở phía dưới. Hai phần này dành cho loại máy và người dùng khác.</div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 4. Cài đặt</h3>
+    <ol class="buoc">
+      <li><span>Chờ tải xong, file nặng khoảng 160 MB. Bấm biểu tượng <b>mũi tên tải xuống</b> ở góc trên bên phải trình duyệt.</span></li>
+      <li><span>Bấm vào file <code>Antigravity-x64.exe</code> vừa tải để bắt đầu cài.</span></li>
+      <li><span>Windows hỏi <b>Do you want to allow this app to make changes?</b> (Cho phép ứng dụng này thay đổi máy?) thì bấm <span class="nut">Yes</span> (Có).</span></li>
+    </ol>
+    <figure class="anh"><a href="anh-khoa-hoc/b1-02.png" target="_blank" rel="noopener"><img src="anh-khoa-hoc/b1-02.png" alt="Danh sách tải xuống của trình duyệt, khung đỏ ở file Antigravity-x64.exe" loading="lazy"></a></figure>
+  </section>
+
+  <section class="man">
+    <h3>Bước 5. Đăng nhập bằng Gmail</h3>
+    <ol class="buoc">
+      <li><span>Bấm nút xanh <span class="nut">Continue with Google</span> (Tiếp tục bằng tài khoản Google).</span></li>
+      <li><span>Trình duyệt tự mở trang đăng nhập Google. Chọn Gmail bạn dùng cho công việc.</span></li>
+    </ol>
+    <figure class="anh"><a href="anh-khoa-hoc/b1-03.png" target="_blank" rel="noopener"><img src="anh-khoa-hoc/b1-03.png" alt="Màn hình Welcome to Antigravity, khung đỏ ở nút Continue with Google" loading="lazy"></a></figure>
+  </section>
+
+  <section class="man">
+    <h3>Bước 6. Cho phép trình duyệt mở Antigravity</h3>
+    <p>Đăng nhập xong, trình duyệt hỏi bạn có mở Antigravity không.</p>
+    <ol class="buoc">
+      <li><span>Tích vào ô <b>Luôn cho phép antigravity.google mở loại đường liên kết này</b>.</span></li>
+      <li><span>Bấm <span class="nut">Mở Antigravity</span>.</span></li>
+    </ol>
+    <figure class="anh"><a href="anh-khoa-hoc/b1-04.png" target="_blank" rel="noopener"><img src="anh-khoa-hoc/b1-04.png" alt="Hộp thoại Mở Antigravity, mũi tên chỉ ô Luôn cho phép và nút Mở Antigravity" loading="lazy"></a></figure>
+    <div class="thay"><b>Bạn sẽ thấy</b>Trang web ghi <b>You have successfully authenticated</b> (Bạn đã đăng nhập thành công). Cửa sổ Antigravity hiện lên trước mặt.</div>
+    <div class="neu"><b>Nếu Antigravity hiện thêm vài màn chào hỏi</b>Đọc lướt rồi bấm <span class="nut">Next</span> (Tiếp), <span class="nut">Accept</span> (Đồng ý) hoặc <span class="nut">Finish</span> (Xong) cho đến khi thấy màn hình chính ở bước sau.</div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 7. Làm quen màn hình chính</h3>
+    <p>Đây là nơi bạn làm việc với trợ lý. Bạn chưa cần bấm gì, chỉ cần nhớ vị trí 7 chỗ được đánh số.</p>
+    <figure class="anh"><a href="anh-khoa-hoc/b1-05.png" target="_blank" rel="noopener"><img src="anh-khoa-hoc/b1-05.png" alt="Màn hình chính của Antigravity với 7 chỗ được đánh số" loading="lazy"></a></figure>
+    <ol class="chu-so">
+      <li><span>1</span><span><span class="nut">New Conversation</span> (Đoạn chat mới): mở một cuộc trò chuyện mới với trợ lý.</span></li>
+      <li><span>2</span><span><span class="nut">No Project</span> (Chưa chọn dự án): chọn thư mục trợ lý được làm việc. Phần 2 bạn sẽ chọn <code>AI-CSKH</code>.</span></li>
+      <li><span>3</span><span><span class="nut">Ask anything</span> (Hỏi bất cứ điều gì): ô gõ hoặc dán câu lệnh cho trợ lý.</span></li>
+      <li><span>4</span><span><b>Ô chọn model</b> (bộ não AI): chọn loại AI trả lời bạn. Phần 2 sẽ hướng dẫn chọn.</span></li>
+      <li><span>5</span><span><span class="nut">Request Review</span> (Xin duyệt): chế độ an toàn, trợ lý phải hỏi bạn trước khi làm.</span></li>
+      <li><span>6</span><span><span class="nut">Settings</span> (Cài đặt).</span></li>
+      <li><span>7</span><span><span class="nut">Projects</span> (Dự án): danh sách thư mục bạn đã chọn. Biểu tượng thư mục bên cạnh dùng để thêm dự án.</span></li>
+    </ol>
+  </section>
+
+  <section class="man">
+    <h3>Kiểm tra trước khi sang Phần 2</h3>
+    <div class="dapan"><span class="tde">Đạt khi</span>
+      <ul class="gon">
+        <li>Trên Desktop có <code>AI-CSKH › DAU-VAO</code>, trong đó có file đơn lọc vừa tải.</li>
+        <li>Antigravity mở được, thấy màn hình chính giống ảnh ở bước 7.</li>
+      </ul>
+    </div>
+    <div class="hanhdong">
+      <button type="button" class="btn" data-xong-phan="1-1">Tôi đã làm xong Phần 1</button>
+      <a class="btn vien" href="#bai-1-2" data-sau-xong hidden>Sang Phần 2 →</a>
+    </div>
+  </section>
+</article>
+
+<!-- BÀI 1 · PHẦN 2 -->
+<article class="bai" id="bai-1-2" data-bai="1-2">
+  <header class="dau-bai"><span class="nhan">Bài 1 · Phần 2 · khoảng 25 phút</span><h1>Phiên làm việc đầu tiên</h1>
+    <div class="tiendo"><div class="thanh"><i data-thanh-bai></i></div><span data-so-man></span></div>
+    <figure class="thumb"><img src="anh-khoa-hoc/thumb-1-2.jpg" alt="Ảnh minh hoạ: người tiền sử vui vẻ dùng máy tính xách tay với Google Antigravity" width="1440" height="804"></figure></header>
+
+  <section class="man">
+    <div class="ketqua"><b>Sau phần này bạn làm được:</b>
+      <ul class="gon" style="margin-top:6px">
+        <li>Giao việc đầu tiên: nhờ trợ lý đọc và tóm tắt file Excel.</li>
+        <li>Xử lý hộp hỏi quyền mà không đoán mò.</li>
+        <li>Chọn đúng model và chế độ an toàn.</li>
+        <li><b>Kỹ năng quan trọng nhất:</b> chụp màn hình rồi hỏi AI mỗi khi gặp chỗ không hiểu.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="man">
+    <h3>Bạn có biết có thể tạo nhiều đoạn chat cùng một lúc?</h3>
+    <p>Tạo nhiều đoạn chat cùng một lúc giúp bạn làm việc hiệu quả hơn, tránh làm gián đoạn nội dung của cuộc hội thoại chính.</p>
+    <div class="hai">
+      <div class="the"><h4>Đoạn chat chính</h4><p>Nơi bạn giao việc cho trợ lý. Khi trợ lý đang chờ bạn trả lời, bạn không gõ thêm gì vào đây.</p></div>
+      <div class="the cam"><h4>Đoạn chat mới để hỏi</h4><p>Nơi bạn dán ảnh chụp màn hình để hỏi "cái này là gì, nên chọn gì". Hỏi bao nhiêu cũng được, không ảnh hưởng việc đang làm.</p></div>
+    </div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 1. Mở đoạn chat chính và chọn thư mục</h3>
+    <ol class="buoc">
+      <li><span>Bấm <span class="nut">New Conversation</span> (Đoạn chat mới) ở góc trên bên trái.</span></li>
+      <li><span>Bấm vào chữ <span class="nut">No Project</span> (Chưa chọn dự án) ngay trên ô chat.</span></li>
+      <li><span>Chọn mục thêm thư mục, thường ghi <span class="nut">Open Folder</span> (Mở thư mục) hoặc <span class="nut">Add Project</span> (Thêm dự án).</span></li>
+      <li><span>Hộp chọn thư mục hiện ra. Bấm <b>Desktop</b> ở cột trái, bấm một lần vào thư mục <code>AI-CSKH</code>, rồi bấm <span class="nut">Select Folder</span> (Chọn thư mục).</span></li>
+    </ol>
+    <div class="thay"><b>Bạn sẽ thấy</b>Chỗ trước đây ghi <b>No Project</b> nay ghi <b>AI-CSKH</b>. Ở cột trái, dưới chữ <b>Projects</b> (Dự án) cũng có <b>AI-CSKH</b>.</div>
+    <div class="neu"><b>Nếu không thấy mục thêm thư mục</b>Bấm biểu tượng thư mục nhỏ cạnh chữ <b>Projects</b> ở cột trái (số 7 trong ảnh màn hình chính), rồi làm tiếp bước 4.</div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 2. Kiểm tra 2 ô trước khi bắt đầu</h3>
+    <p><span class="nhan-muc">Việc này là gì?</span> Bạn kiểm tra 2 ô nhỏ dưới ô chat: ô model và ô chế độ an toàn.</p>
+    <p><span class="nhan-muc">Rủi ro nếu bỏ qua:</span> Model đặt sẵn có thể tốn lượt dùng miễn phí rất nhanh. Chế độ an toàn sai thì trợ lý tự chạy mọi lệnh mà không hỏi bạn.</p>
+    <div class="bang"><table>
+      <tr><th>Ô</th><th>Phải là</th><th>Nếu khác thì</th></tr>
+      <tr><td>Ô model</td><td><b>Gemini 4 Hydrogen</b>, mức <b>Medium</b> (Vừa)</td><td>Bấm vào ô, chọn <span class="nut">Gemini 4 Hydrogen</span>. Rê chuột sang phải, chọn <span class="nut">Medium</span>.</td></tr>
+      <tr><td>Ô chế độ an toàn</td><td><b>Request Review</b> (Xin duyệt)</td><td>Bấm vào ô, chọn <span class="nut">Request Review</span>.</td></tr>
+    </table></div>
+    <div class="hai">
+      <figure class="anh"><a href="anh-khoa-hoc/b1-07.png" target="_blank" rel="noopener"><img src="anh-khoa-hoc/b1-07.png" alt="Danh sách model, khung số 1 ở Gemini 4 Hydrogen, số 2 ở mức Medium" loading="lazy"></a>
+        <figcaption>Số 1: Gemini 4 Hydrogen. Số 2: mức Medium. Số 3: <span class="nut">View Usage</span> (Xem lượt dùng còn lại).</figcaption></figure>
+      <figure class="anh"><a href="anh-khoa-hoc/b1-06.png" target="_blank" rel="noopener"><img src="anh-khoa-hoc/b1-06.png" alt="Danh sách chế độ an toàn, khung số 1 ở Request Review" loading="lazy"></a>
+        <figcaption>Số 1: Request Review, có dấu tích bên phải là đang chọn đúng.</figcaption></figure>
+    </div>
+    <div class="thay"><b>Bạn sẽ thấy</b>Dưới ô chat ghi <b>Gemini 4 Hydrogen</b> và <b>Request Review</b>.</div>
+    <p class="nho">Mỗi lần mở đoạn chat mới, bạn liếc lại 2 ô này trước khi gõ.</p>
+  </section>
+
+  <section class="man">
+    <h3>Bước 2.1. Hỏi AI về các model</h3>
+    <ol class="buoc">
+      <li><span>Bấm vào ô model dưới ô chat. Rê chuột vào dòng <b>Gemini 4 Hydrogen</b> để hiện thêm cột <b>Thinking effort</b> (Mức suy nghĩ).</span></li>
+      <li><span>Chụp màn hình cả danh sách model và cột mức suy nghĩ.</span></li>
+      <li><span>Bấm <span class="nut">New Conversation</span> (Đoạn chat mới). Dán ảnh vào ô chat, chép câu lệnh dưới đây dán tiếp, rồi bấm <b>Enter</b>.</span></li>
+      <li><span>Đọc giải thích của AI. Xong thì bấm vào đoạn chat chính ở cột trái để quay lại.</span></li>
+    </ol>
+    <div class="lenh"><div class="dau"><span>Câu lệnh · dán sau ảnh chụp, trong đoạn chat mới</span><button type="button" data-chep>Chép</button></div>
+<pre>Hãy giải thích cho tôi các lựa chọn này.</pre></div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 2.2. Hỏi AI về chế độ an toàn</h3>
+    <ol class="buoc">
+      <li><span>Bấm vào ô <span class="nut">Request Review</span> dưới ô chat để mở danh sách chế độ.</span></li>
+      <li><span>Chụp màn hình danh sách đó.</span></li>
+      <li><span>Bấm <span class="nut">New Conversation</span> (Đoạn chat mới). Dán ảnh vào ô chat, chép câu lệnh dưới đây dán tiếp, rồi bấm <b>Enter</b>.</span></li>
+      <li><span>Đọc giải thích của AI. Xong thì quay lại đoạn chat chính.</span></li>
+    </ol>
+    <div class="lenh"><div class="dau"><span>Câu lệnh · dán sau ảnh chụp, trong đoạn chat mới</span><button type="button" data-chep>Chép</button></div>
+<pre>Hãy giải thích cho tôi các lựa chọn này.</pre></div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 3. Giao việc đầu tiên</h3>
+    <p>Trong đoạn chat chính, bấm nút <b>Chép</b>, bấm vào ô chat, bấm <b>Ctrl + V</b> để dán, rồi bấm <b>Enter</b> để gửi.</p>
+    <div class="lenh"><div class="dau"><span>Câu lệnh · dán vào đoạn chat chính</span><button type="button" data-chep>Chép</button></div>
+<pre>Đọc file Excel trong thư mục DAU-VAO và tóm tắt cho tôi:
+- File có mấy trang tính, tên từng trang.
+- Mỗi trang có những cột nào, có bao nhiêu dòng dữ liệu.
+- Nội dung chính của file là gì, dùng để làm gì.
+Tôi không rành kỹ thuật, hãy viết bằng tiếng Việt dễ hiểu. Cột nào ghi tiếng Trung hay tiếng Anh thì dịch nghĩa giúp tôi.
+Không sửa, không xoá file nào.</pre></div>
+    <div class="thay"><b>Bạn sẽ thấy</b>Trợ lý bắt đầu làm. Sau vài giây, một hộp hỏi quyền hiện ra ngay trên ô chat.</div>
+    <div class="neu"><b>Nếu thấy dòng "Model unavailable" (Model không khả dụng)</b>Máy chủ AI của Google đang quá tải, không phải lỗi của bạn. Trợ lý tự thử lại tối đa 9 lần, bạn cứ chờ, không gửi lại câu lệnh. Thử hết 9 lần vẫn lỗi thì đổi ô model sang model miễn phí khác, ví dụ Gemini 3.8 Flash, rồi gửi lại câu lệnh.</div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 4. Hộp hỏi quyền lần 1</h3>
+    <p>Trợ lý đang xin phép bạn trước khi làm tiếp. Hộp của bạn có thể ghi khác ảnh dưới đây.</p>
+    <figure class="anh"><a href="anh-khoa-hoc/b1-08-goc.png" target="_blank" rel="noopener"><img src="anh-khoa-hoc/b1-08-goc.png" alt="Hộp hỏi quyền của Antigravity với 4 lựa chọn" loading="lazy"></a></figure>
+    <ol class="buoc">
+      <li><span>Chụp màn hình hộp hỏi quyền.</span></li>
+      <li><span>Bấm <span class="nut">New Conversation</span> (Đoạn chat mới). Dán ảnh vào ô chat, chép câu lệnh dưới đây dán tiếp, rồi bấm <b>Enter</b>.</span></li>
+      <li><span>Đọc giải thích của AI.</span></li>
+      <li><span>Quay lại đoạn chat chính. Chọn mục <b>3</b>, rồi bấm <span class="nut">Submit</span> (Gửi).</span></li>
+    </ol>
+    <div class="lenh"><div class="dau"><span>Câu lệnh · dán sau ảnh chụp, trong đoạn chat mới</span><button type="button" data-chep>Chép</button></div>
+<pre>Hãy giải thích cho tôi các lựa chọn này.</pre></div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 5. Hộp hỏi quyền lần 2</h3>
+    <p>Trợ lý thường xin thêm một quyền nữa. Bạn làm tương tự Bước 4.</p>
+    <ol class="buoc">
+      <li><span>Chụp màn hình hộp hỏi quyền mới.</span></li>
+      <li><span>Bấm <span class="nut">New Conversation</span> (Đoạn chat mới). Dán ảnh vào ô chat, chép câu lệnh dưới đây dán tiếp, rồi bấm <b>Enter</b>.</span></li>
+      <li><span>Đọc giải thích của AI.</span></li>
+      <li><span>Quay lại đoạn chat chính. Chọn mục <b>3</b>, rồi bấm <span class="nut">Submit</span> (Gửi).</span></li>
+    </ol>
+    <div class="lenh"><div class="dau"><span>Câu lệnh · dán sau ảnh chụp, trong đoạn chat mới</span><button type="button" data-chep>Chép</button></div>
+<pre>Hãy giải thích cho tôi các lựa chọn này.</pre></div>
+    <div class="thay"><b>Bạn sẽ thấy</b>Trợ lý làm tiếp, rồi trả về bản tóm tắt file: số trang tính, tên các cột, số dòng, nội dung chính.</div>
+  </section>
+
+  <section class="man" data-can-ontap="1-2">
+    <h3>Ôn tập</h3>
+    <p>Trả lời đúng cả 5 câu để mở bước cuối.</p>
+    <form class="ontap" data-ontap="1-2"></form>
+  </section>
+
+  <section class="man">
+    <h3>Bước cuối. Nhờ AI tổng kết bài học</h3>
+    <ol class="buoc">
+      <li><span>Hãy vào đoạn chat chính và chép câu lệnh dưới đây, dán vào ô chat rồi bấm <b>Enter</b>.</span></li>
+      <li><span>Trợ lý trả lời xong, bôi đen toàn bộ câu trả lời, bấm <b>Ctrl + C</b> để chép.</span></li>
+      <li><span>Bấm vào ô trống bên dưới, bấm <b>Ctrl + V</b> để dán, rồi bấm <b>Hoàn thành Bài 1</b>.</span></li>
+    </ol>
+    <div class="lenh"><div class="dau"><span>Câu lệnh · dán vào đoạn chat chính</span><button type="button" data-chep>Chép</button></div>
+<pre>Tôi vừa học xong buổi đầu dùng Antigravity: chọn thư mục làm việc, chọn model và chế độ an toàn, cho phép các quyền, rồi nhờ bạn tóm tắt file Excel.
+Hãy tổng kết những điều tôi đã học trong buổi này, gồm cả cách hỏi AI bằng ảnh chụp màn hình khi gặp chỗ không hiểu.
+Viết 5 đến 7 gạch đầu dòng ngắn, bằng tiếng Việt dễ hiểu.</pre></div>
+    <label for="o-tong-ket" class="nhan-muc">Dán câu trả lời của AI vào đây để hoàn thành Bài 1</label>
+    <textarea id="o-tong-ket" class="o-dan" data-tong-ket="1-2" data-bai-so="1" placeholder="Bấm vào đây rồi bấm Ctrl + V"></textarea>
+    <div class="hanhdong">
+      <button type="button" class="btn" data-hoan-thanh disabled>Hoàn thành Bài 1</button>
+      <span class="nho" data-goi-y>Dán câu trả lời của AI vào ô trên để mở nút.</span>
+    </div>
+  </section>
+</article>
+
+<!-- BÀI 2 · PHẦN 1 -->
+<article class="bai" id="bai-2-1" data-bai="2-1">
+  <header class="dau-bai"><span class="nhan">Bài 2 · Phần 1 · khoảng 25 phút</span><h1>Sắp xếp và đọc hàng loạt file</h1>
+    <div class="tiendo"><div class="thanh"><i data-thanh-bai></i></div><span data-so-man></span></div>
+    <figure class="thumb"><img src="anh-khoa-hoc/thumb-2-1.jpg" alt="Ảnh minh hoạ: người tiền sử rối trí giữa hàng loạt file Word, Excel, PDF, ảnh bay quanh hang đá" width="1440" height="810"></figure></header>
+
+  <section class="man">
+    <div class="ketqua"><b>Sau phần này bạn có:</b>
+      <ul class="gon" style="margin-top:6px">
+        <li>200 file lộn xộn được trợ lý xếp gọn vào từng thư mục, các bản sao để riêng một chỗ.</li>
+        <li>Một file Excel tổng hợp hoá đơn, hợp đồng, báo giá mà bạn không phải gõ tay dòng nào.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="man">
+    <h3>Giấy tờ ở phòng CSKH</h3>
+    <p>Máy tính của mỗi người có hàng trăm file: báo giá, hoá đơn, hợp đồng, ảnh khách gửi qua Zalo. Mỗi file lưu một nơi, đặt tên mỗi kiểu.</p>
+    <p>Sếp hỏi: "Hợp đồng với Thành Công ký ngày nào, giá trị bao nhiêu?". Bạn mất bao lâu để tìm ra?</p>
+    <p>Cuối tháng cần gửi thư mời cho 30 khách. Làm từng file Word, gõ tên từng người. Sau một giờ, bạn có chắc không sót ai, không sai tên ai?</p>
+    <p>Bài 2 giao những việc này cho trợ lý. Đoán trước câu trả lời, rồi bấm vào từng thẻ để lật.</p>
+    <div class="hai">
+      <button type="button" class="lat" aria-pressed="false"><span class="truoc"><b>Làm tay thì sao?</b><span>Bấm để lật</span></span><span class="sau"><b>Làm tay</b><span>Xếp 200 file, mở từng giấy tờ chép số liệu, gõ 30 thư mời. Mất cả buổi, càng về cuối càng dễ sót và gõ nhầm.</span></span></button>
+      <button type="button" class="lat" aria-pressed="false"><span class="truoc"><b>Giao cho trợ lý thì sao?</b><span>Bấm để lật</span></span><span class="sau"><b>Giao cho trợ lý</b><span>Bạn dán một câu lệnh, trợ lý tự làm hết trong thư mục bạn chỉ định. Thời gian của bạn dành cho việc kiểm tra kết quả.</span></span></button>
+    </div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 1. Tải file bài tập</h3>
+    <p><span class="nhan-muc">Việc này là gì?</span> Bạn tải một gói nén có khoảng 200 file mẫu lộn xộn: hoá đơn, hợp đồng, báo giá, danh sách khách, ảnh sản phẩm, ghi chú. Đây là dữ liệu giả định, làm sai cũng không ảnh hưởng gì.</p>
+    <ol class="buoc">
+      <li><span>Bấm vào link sau: <a href="https://drive.google.com/uc?export=download&amp;id=1Iqyu2837QlrNpcztcI3qllM6W2PosP_e" download><b>Tải file bài tập Bài 2</b></a>. File tự tải về máy, không cần bấm thêm gì.</span></li>
+      <li><span>Để nguyên file trong thư mục <b>Downloads</b> (Tải xuống). Không giải nén, không đổi tên.</span></li>
+    </ol>
+    <div class="thay"><b>Bạn sẽ thấy</b>Trong thư mục Downloads có file <code>bai-2-bo-file-mau.zip</code>, nặng khoảng 5 MB.</div>
+    <p class="nho">Bạn không cần tự giải nén. Ở Bước 3, trợ lý sẽ tự tìm file này và giải nén vào đúng chỗ.</p>
+  </section>
+
+  <section class="man">
+    <h3>Bước 2. Mở đoạn chat chính, kiểm tra trước khi giao việc</h3>
+    <ol class="buoc">
+      <li><span>Mở Antigravity. Bấm <span class="nut">New Conversation</span> (Đoạn chat mới).</span></li>
+      <li><span>Nhìn chỗ ngay trên ô chat. Phải ghi <b>AI-CSKH</b>. Nếu ghi <b>No Project</b>, bạn chọn lại thư mục <code>AI-CSKH</code> như Bước 1 Phần 2 của Bài 1.</span></li>
+      <li><span>Liếc 2 ô dưới ô chat: <b>Gemini 4 Hydrogen</b> mức <b>Medium</b>, và <b>Request Review</b> (Xin duyệt).</span></li>
+    </ol>
+    <div class="thay"><b>Bạn sẽ thấy</b>Đoạn chat mới, trống, đang ở dự án <b>AI-CSKH</b>, dưới ô chat ghi <b>Gemini 4 Hydrogen</b> và <b>Request Review</b>.</div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 3. Giao việc: sắp xếp 200 file</h3>
+    <p>Bấm <b>Chép</b>, dán vào đoạn chat chính rồi bấm <b>Enter</b>. Trước khi dán, bạn tự đọc kỹ câu lệnh một lượt. Đó là thói quen tốt.</p>
+    <div class="lenh"><div class="dau"><span>Câu lệnh · dán vào đoạn chat chính</span><button type="button" data-chep>Chép</button></div>
+<pre>Tôi không rành kỹ thuật, hãy giúp tôi làm tất cả phần kỹ thuật, khi làm hãy giải thích cho tôi dễ hiểu. Chọn cách miễn phí hoặc ít tốn kém nhất. Đừng yêu cầu tôi làm gì, trừ khi đó là việc chắc chắn bạn không tự làm được.
+
+Tìm file "bai-2-bo-file-mau.zip" trong thư mục Tải về (Downloads) của máy.
+Giải nén vào thư mục AI-CSKH > DAU-VAO > BAI-2 trên Desktop. Chưa có thư mục BAI-2 thì bạn tạo mới giúp tôi.
+Trong thư mục BAI-2 có khoảng 200 file lộn xộn. Hãy phân loại chúng vào các thư mục con theo loại định dạng: PDF, Word, Excel, ảnh, và các loại khác.
+Tiếp theo, tìm các file có chữ "(bản sao)", "(bản cũ)" hoặc "(bản nháp)" trong tên. Chuyển chúng vào một thư mục riêng tên CAN-XEM-LAI, cũng nằm trong BAI-2.
+Làm xong, báo cho tôi mỗi thư mục có bao nhiêu file.
+Tuyệt đối không xoá bất kỳ file nào, chỉ di chuyển.
+Chỉ làm trong thư mục BAI-2. Không đụng vào file của Bài 1 trong DAU-VAO và các file khác trên máy.</pre></div>
+    <div class="note"><b>Vì sao câu lệnh mở đầu bằng 3 câu "Tôi không rành kỹ thuật"?</b><br>Trợ lý hay "trả" việc lại cho bạn, kiểu "bạn hãy cài phần mềm này", "bạn hãy chạy lệnh kia". Nói rõ bạn không rành kỹ thuật và cần trợ lý làm hết thì nó tự làm. Nói thêm "chọn cách miễn phí" để nó không đề xuất công cụ mất tiền. Bạn dùng 3 câu này mỗi lần giao việc mới, không riêng Bài 2.</div>
+  </section>
+
+  <section class="man">
+    <h3>Trong lúc trợ lý làm việc</h3>
+    <p>Trợ lý sẽ hỏi quyền vài lần. Bấm vào từng mục dưới đây khi gặp đúng tình huống.</p>
+    <div class="hoi">
+      <details><summary>Hộp hỏi quyền hiện ra</summary><div>
+        <p>Làm như Bài 1: chụp màn hình hộp hỏi quyền, bấm <span class="nut">New Conversation</span> (Đoạn chat mới), dán ảnh và hỏi "Hãy giải thích cho tôi các lựa chọn này". Hiểu rồi mới quay lại đoạn chat chính để chọn.</p>
+        <p>Tạo thư mục, giải nén, di chuyển file trong <code>BAI-2</code> là việc bạn đã giao, nên cho phép được.</p>
+      </div></details>
+      <details><summary>Trợ lý xin cài thêm công cụ</summary><div>
+        <p>Trợ lý có thể xin cài Python, công cụ đọc PDF hoặc công cụ tạo file Word, Excel. Đây là các phần mềm miễn phí nó cần để làm việc. Chưa chắc thì chụp màn hình hỏi AI ở đoạn chat mới, rồi đồng ý.</p>
+      </div></details>
+      <details><summary>Trợ lý xin xoá file</summary><div>
+        <p>Không cho phép. Chụp màn hình hỏi AI ở đoạn chat mới xem nên chọn mục nào để từ chối. Câu lệnh đã dặn "chỉ di chuyển", trợ lý không cần xoá file nào.</p>
+      </div></details>
+      <details><summary>Hiện dòng "Model unavailable" (Model không khả dụng)</summary><div>
+        <p>Máy chủ AI của Google đang quá tải, không phải lỗi của bạn. Trợ lý tự thử lại tối đa 9 lần, bạn cứ chờ, không gửi lại câu lệnh. Thử hết 9 lần vẫn lỗi thì đổi ô model sang model miễn phí khác, ví dụ Gemini 3.8 Flash, rồi gửi lại câu lệnh.</p>
+      </div></details>
+      <details><summary>Trợ lý báo không tìm thấy file zip</summary><div>
+        <p>Mở thư mục Downloads kiểm tra lại: file có đúng tên <code>bai-2-bo-file-mau.zip</code> không. Có rồi thì chờ trợ lý dừng hẳn, rồi gửi vào đoạn chat chính: "File bai-2-bo-file-mau.zip nằm trong thư mục Downloads, bạn tự tìm giúp tôi."</p>
+      </div></details>
+    </div>
+    <div class="thay"><b>Bạn sẽ thấy</b>Trợ lý báo số file trong từng thư mục. Thư mục <code>CAN-XEM-LAI</code> có khoảng 30 file.</div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 4. Đọc hàng loạt, rút dữ liệu ra một bảng</h3>
+    <p>Trợ lý làm xong Bước 3, bạn dán tiếp câu lệnh sau vào đoạn chat chính.</p>
+    <div class="lenh"><div class="dau"><span>Câu lệnh · dán vào đoạn chat chính</span><button type="button" data-chep>Chép</button></div>
+<pre>Tiếp tục công việc. Đọc toàn bộ hoá đơn, hợp đồng và báo giá trong thư mục BAI-2 (không đọc thư mục CAN-XEM-LAI).
+Lập một file Excel tổng hợp, lưu vào thư mục AI-CSKH > KET-QUA > BAI-2 trên Desktop. Chưa có thư mục thì bạn tạo mới giúp tôi.
+Bảng có các cột: Loại giấy tờ, Số, Đối tác, Ngày, Giá trị (VNĐ).
+Ô nào không đọc thấy thì ghi đúng chữ "không thấy", không được tự đoán.
+Làm xong, báo cho tôi bảng có bao nhiêu dòng và những ô nào ghi "không thấy".</pre></div>
+    <div class="note"><b>Vì sao dặn "không thấy thì ghi không thấy"?</b><br>Khi thiếu thông tin, AI có thể tự điền một con số nghe rất hợp lý. Dặn trước như vậy, bạn biết ngay ô nào cần tự mở giấy tờ ra xem.</div>
+    <div class="thay"><b>Bạn sẽ thấy</b>Trên Desktop có thêm thư mục <code>AI-CSKH › KET-QUA › BAI-2</code>, trong đó có một file Excel tổng hợp khoảng 24 dòng.</div>
+  </section>
+
+  <section class="man">
+    <h3>Kiểm tra trước khi sang Phần 2</h3>
+    <div class="dapan"><span class="tde">Đạt khi</span>
+      <ul class="gon">
+        <li>Trong <code>DAU-VAO › BAI-2</code> có các thư mục con theo loại file và thư mục <code>CAN-XEM-LAI</code>.</li>
+        <li>File đơn lọc của Bài 1 vẫn nằm nguyên trong <code>DAU-VAO</code>.</li>
+        <li>Trong <code>KET-QUA › BAI-2</code> có file Excel tổng hợp, mở ra đọc được.</li>
+      </ul>
+    </div>
+    <div class="hanhdong">
+      <button type="button" class="btn" data-xong-phan="2-1">Tôi đã làm xong Phần 1</button>
+      <a class="btn vien" href="#bai-2-2" data-sau-xong hidden>Sang Phần 2 →</a>
+    </div>
+  </section>
+</article>
+
+<!-- BÀI 2 · PHẦN 2 -->
+<article class="bai" id="bai-2-2" data-bai="2-2">
+  <header class="dau-bai"><span class="nhan">Bài 2 · Phần 2 · khoảng 25 phút</span><h1>Tạo thư mời hàng loạt và kiểm kết quả</h1>
+    <div class="tiendo"><div class="thanh"><i data-thanh-bai></i></div><span data-so-man></span></div>
+    <figure class="thumb"><img src="anh-khoa-hoc/thumb-2-2.jpg" alt="Ảnh minh hoạ: người tiền sử vui vẻ vẫy đũa phép, các file được xếp gọn thành từng nhóm" width="1440" height="810"></figure></header>
+
+  <section class="man">
+    <div class="ketqua"><b>Sau phần này bạn có:</b>
+      <ul class="gon" style="margin-top:6px">
+        <li>Danh sách khách tiềm năng đã gộp các dòng trùng.</li>
+        <li>Mỗi khách một thư mời Word riêng, có đúng tên khách.</li>
+        <li><b>Kỹ năng quan trọng nhất:</b> tự kiểm kết quả của trợ lý trước khi dùng.</li>
+      </ul>
+    </div>
+    <p class="nho">Bạn làm tiếp trong đoạn chat chính của Phần 1. Lỡ đóng rồi thì mở đoạn chat đó ở cột trái, hoặc mở đoạn chat mới trong dự án <b>AI-CSKH</b>.</p>
+  </section>
+
+  <section class="man">
+    <h3>Thế nào là khách trùng?</h3>
+    <p>Danh sách khách tiềm năng gom từ Fanpage, Zalo, Website, hội chợ. Cùng một người có thể nằm 2, 3 dòng, mỗi dòng viết tên một kiểu. Bài này dùng quy tắc sau:</p>
+    <div class="hai">
+      <div class="the"><h4>Là một người</h4><p>Hai dòng cùng số điện thoại <b>hoặc</b> cùng email. Tên viết khác cũng vậy, ví dụ "Phạm Thu Dung" và "Pham Thu Dung".</p></div>
+      <div class="the cam"><h4>Là hai người</h4><p>Trùng tên nhưng khác cả số điện thoại lẫn email. Ví dụ hai khách cùng tên "Lê Thị Hoa" ở hai xưởng khác nhau.</p></div>
+    </div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 1. Gộp khách trùng</h3>
+    <div class="lenh"><div class="dau"><span>Câu lệnh · dán vào đoạn chat chính</span><button type="button" data-chep>Chép</button></div>
+<pre>Tiếp tục công việc. Tìm file "khach hang tiem nang T01.csv" trong thư mục BAI-2 (không dùng bản sao trong CAN-XEM-LAI).
+Gộp khách bị trùng theo quy tắc: hai dòng cùng số điện thoại HOẶC cùng email là một người (tên có thể viết khác: có dấu hoặc không dấu, viết hoa, viết tắt). Trùng tên nhưng khác cả số điện thoại lẫn email là hai người khác nhau.
+Khi gộp, giữ cách viết tên có dấu đầy đủ.
+Lưu danh sách sau khi gộp thành file Excel "Khach-tiem-nang-da-gop.xlsx" trong thư mục AI-CSKH > KET-QUA > BAI-2.
+Báo lại cho tôi: sau khi gộp còn bao nhiêu khách, và bạn đã gộp những ai với nhau.</pre></div>
+    <div class="thay"><b>Bạn sẽ thấy</b>Trợ lý báo số khách sau khi gộp và liệt kê từng nhóm đã gộp. Trong <code>KET-QUA › BAI-2</code> có thêm file <code>Khach-tiem-nang-da-gop.xlsx</code>.</div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 2. Tạo thư mời hàng loạt</h3>
+    <p>Gói bài tập có sẵn một file thư mời mẫu và một file ghi thông tin buổi giới thiệu sản phẩm. Trợ lý sẽ ghép hai file này với danh sách khách.</p>
+    <div class="lenh"><div class="dau"><span>Câu lệnh · dán vào đoạn chat chính</span><button type="button" data-chep>Chép</button></div>
+<pre>Dùng file mẫu "mau-thu-moi.docx" và thông tin trong "thong-tin-buoi-gioi-thieu.txt" (đều nằm trong BAI-2) để tạo cho mỗi khách trong danh sách đã gộp một thư mời bằng file Word riêng.
+Thay các chỗ trong ngoặc vuông của file mẫu bằng thông tin thật: tên khách, đơn vị, tên sự kiện, thời gian, địa điểm. Đặt tên file theo tên khách, ví dụ "Thu moi - Pham Thu Dung.docx".
+Thư mời cần trình bày theo chuẩn văn bản thông thường, gọn gàng, dễ đọc. Nếu cần cài thêm công cụ để làm văn bản đẹp hơn, hãy giải thích rõ và hỏi ý tôi trước khi cài.
+Lưu tất cả thư mời vào thư mục THU-MOI bên trong AI-CSKH > KET-QUA > BAI-2.
+Không sửa file mẫu gốc.</pre></div>
+    <div class="thay"><b>Bạn sẽ thấy</b>Trong <code>KET-QUA › BAI-2</code> có thư mục <code>THU-MOI</code>, bên trong là các file Word, mỗi file mang tên một khách.</div>
+    <div class="neu"><b>Nếu trợ lý hỏi ý trước khi cài công cụ</b>Chụp màn hình câu hỏi, mở đoạn chat mới hỏi AI "Công cụ này là gì, có miễn phí không, có nên cài không?". Thấy ổn thì quay lại đoạn chat chính trả lời đồng ý.</div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 3. Tự kiểm kết quả</h3>
+    <p><span class="nhan-muc">Việc này là gì?</span> Bạn mở các thư mục và file trợ lý vừa làm, so với giấy tờ gốc. Làm đủ 5 việc dưới đây trước khi xem đáp án.</p>
+    <ol class="buoc">
+      <li><span>Mở <code>DAU-VAO › BAI-2 › CAN-XEM-LAI</code>. Mọi file trong đó phải có chữ bản sao, bản cũ hoặc bản nháp trong tên. File <code>Chi phí vận chuyển T05 (2).xlsx</code> không được nằm ở đây.</span></li>
+      <li><span>Mở file Excel tổng hợp, tìm dòng hợp đồng với <b>Thành Công</b>. Mở file hợp đồng gốc, so số hợp đồng, ngày ký và giá trị.</span></li>
+      <li><span>Đếm số file trong thư mục <code>THU-MOI</code>, so với số khách trợ lý báo ở Bước 1.</span></li>
+      <li><span>Mở 2 đến 3 thư mời. Xem tên khách, đơn vị, thời gian, địa điểm đã đúng chưa, còn sót chỗ nào trong ngoặc vuông không.</span></li>
+      <li><span>Mở file <code>Khach-tiem-nang-da-gop.xlsx</code>, tìm tên <b>Lê Thị Hoa</b>. Phải còn 2 dòng, vì đây là 2 người khác nhau.</span></li>
+    </ol>
+    <div class="neu"><b>Không biết file hợp đồng Thành Công nằm ở đâu?</b>Tên file không có chữ "Thành Công". Hỏi ngay trợ lý trong đoạn chat chính: "Hợp đồng với Thành Công nằm ở file nào?"</div>
+    <details class="dapan-an"><summary>Xem đáp án (sau khi đã tự kiểm)</summary><div>
+      <div class="bang"><table>
+        <tr><th>Kiểm</th><th>Đáp án đúng</th></tr>
+        <tr><td>Số file từng thư mục</td><td>Ảnh 55, PDF 42, các loại khác (csv, txt, md, json) 34, Word 24, Excel 15. Tên thư mục có thể khác, số file phải khớp.</td></tr>
+        <tr><td>Thư mục CAN-XEM-LAI</td><td>30 file</td></tr>
+        <tr><td>Bảng Excel tổng hợp</td><td>24 dòng: 8 hoá đơn, 9 hợp đồng, 7 báo giá</td></tr>
+        <tr><td>Ô ghi "không thấy"</td><td>Ngày của Hoá đơn 7977. Số của báo giá gửi Phú Cường.</td></tr>
+        <tr><td>Hợp đồng Thành Công</td><td>File <code>hop dong ky 15062026.pdf</code>, số HĐ-PL-118-2026, ký ngày 15/06/2026, giá trị 186.500.000 VNĐ</td></tr>
+        <tr><td>Khách sau khi gộp</td><td>42 dòng còn 30 khách, nên có 30 thư mời</td></tr>
+        <tr><td>Trùng tên, không gộp</td><td>Lê Thị Hoa, Nguyễn Văn An, Trần Văn Nam: mỗi tên là 2 người khác nhau</td></tr>
+      </table></div>
+    </div></details>
+  </section>
+
+  <section class="man">
+    <h3>Trợ lý làm sai thì làm gì?</h3>
+    <p>Đừng bỏ dở, cũng đừng quay về làm tay. Bạn chỉ rõ chỗ sai trong đoạn chat chính và yêu cầu trợ lý làm lại.</p>
+    <div class="note warn"><b>Chỉ dùng khi bạn thấy trợ lý làm sai.</b> Kết quả của bạn đã khớp đáp án thì bỏ qua mục này, không cần dán gì.</div>
+    <p>Ví dụ: trong file Excel tổng hợp, bạn bấm lọc cột Ngày nhưng không sắp xếp được theo ngày. Lý do là trợ lý lưu ngày ở dạng chữ. Bạn nói rõ chỗ đó:</p>
+    <div class="lenh"><div class="dau"><span>Ví dụ · chỉ dán khi gặp đúng lỗi này</span><button type="button" data-chep>Chép</button></div>
+<pre>Trong file Excel tổng hợp, cột Ngày đang lưu dạng chữ nên tôi không lọc và sắp xếp theo ngày được. Hãy đổi cột Ngày sang dạng ngày của Excel (ngày/tháng/năm), giữ nguyên các ô ghi "không thấy". Làm xong, báo cho tôi.</pre></div>
+    <p class="nho">Nếu bạn nói sai, ví dụ bảo trợ lý chuyển một file vốn đã nằm đúng chỗ, trợ lý thường tự kiểm lại và báo cho bạn biết.</p>
+    <p>Trợ lý làm rất nhanh, nhưng người chịu trách nhiệm với kết quả cuối cùng vẫn là bạn.</p>
+  </section>
+
+  <section class="man">
+    <h3>Bài học rút ra</h3>
+    <div class="thenho">
+      <div><b>Giao việc rõ</b><span>Nói rõ việc gì, file nằm ở đâu, lưu kết quả vào đâu.</span></div>
+      <div><b>3 câu mở đầu</b><span>Không rành kỹ thuật, nhờ trợ lý làm hết, chọn cách miễn phí.</span></div>
+      <div><b>Giữ an toàn</b><span>Luôn dặn không xoá file, chỉ làm trong thư mục được giao.</span></div>
+      <div><b>Không đoán</b><span>Dặn chỗ nào không đọc thấy thì ghi "không thấy".</span></div>
+      <div><b>Kiểm rồi mới dùng</b><span>Mở 2 đến 3 mẫu so với giấy tờ gốc. Sai chỗ nào thì nói rõ chỗ đó cho trợ lý làm lại.</span></div>
+    </div>
+  </section>
+
+  <section class="man" data-can-ontap="2-2">
+    <h3>Ôn tập</h3>
+    <p>Trả lời đúng cả 5 câu để mở bước cuối.</p>
+    <form class="ontap" data-ontap="2-2"></form>
+  </section>
+
+  <section class="man">
+    <h3>Bước cuối. Nhờ AI tổng kết bài học</h3>
+    <ol class="buoc">
+      <li><span>Vào đoạn chat chính, chép câu lệnh dưới đây, dán vào ô chat rồi bấm <b>Enter</b>.</span></li>
+      <li><span>Trợ lý trả lời xong, bôi đen toàn bộ câu trả lời, bấm <b>Ctrl + C</b> để chép.</span></li>
+      <li><span>Bấm vào ô trống bên dưới, bấm <b>Ctrl + V</b> để dán, rồi bấm <b>Hoàn thành Bài 2</b>.</span></li>
+    </ol>
+    <div class="lenh"><div class="dau"><span>Câu lệnh · dán vào đoạn chat chính</span><button type="button" data-chep>Chép</button></div>
+<pre>Tôi vừa học xong Bài 2: nhờ bạn sắp xếp 200 file, đọc hoá đơn, hợp đồng, báo giá ra một bảng Excel, gộp khách trùng và tạo thư mời hàng loạt, rồi tự kiểm kết quả.
+Hãy tổng kết những điều tôi đã học trong bài này, gồm cả cách giao việc rõ ràng và cách kiểm kết quả của bạn.
+Viết 5 đến 7 gạch đầu dòng ngắn, bằng tiếng Việt dễ hiểu.</pre></div>
+    <label for="o-tong-ket-2" class="nhan-muc">Dán câu trả lời của AI vào đây để hoàn thành Bài 2</label>
+    <textarea id="o-tong-ket-2" class="o-dan" data-tong-ket="2-2" data-bai-so="2" placeholder="Bấm vào đây rồi bấm Ctrl + V"></textarea>
+    <div class="hanhdong">
+      <button type="button" class="btn" data-hoan-thanh disabled>Hoàn thành Bài 2</button>
+      <span class="nho" data-goi-y>Dán câu trả lời của AI vào ô trên để mở nút.</span>
+    </div>
+  </section>
+</article>
+
+<!-- BÀI 3 · PHẦN 1 -->
+<article class="bai" id="bai-3-1" data-bai="3-1">
+  <header class="dau-bai"><span class="nhan">Bài 3 · Phần 1 · khoảng 20 phút</span><h1>Cho AI tự học quy luật hàng hoá</h1>
+    <div class="tiendo"><div class="thanh"><i data-thanh-bai></i></div><span data-so-man></span></div>
+    <figure class="thumb"><img src="anh-khoa-hoc/thumb-3.jpg" alt="Ảnh minh hoạ: người tiền sử cầm phiến đá khắc chữ, ngồi bên đống lửa cùng robot Google Antigravity đang đọc tài liệu" width="1440" height="810"></figure></header>
+
+  <section class="man">
+    <div class="ketqua"><b>Sau phần này bạn có:</b>
+      <ul class="gon" style="margin-top:6px">
+        <li>Một bảng quy luật hàng nhóm lọc do AI tự tìm ra, đã được bạn kiểm lại.</li>
+        <li>Cách giao việc "học" cho AI: đưa tài liệu, kể bối cảnh, đòi bằng chứng, trả lời câu AI hỏi.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="man">
+    <h3>Bạn có bao giờ tự hỏi vì sao mã hàng lại đặt như vậy?</h3>
+    <p>Ngày nào bạn cũng gặp những mã như <code>6FA0-F1OE-A-1313-S</code>. Mỗi đoạn trong mã có nghĩa gì?</p>
+    <p>Tên hàng <b>"Bộ lọc gió A-1313-S/ P500700 + P124046/ PC300-6 - 467/455x232x147 - OEM"</b> chứa những thông tin gì? Cột Ghi chú <b>"10-19=10;20=20"</b> để làm gì?</p>
+    <p>Muốn trả lời, phải ngồi soi cả nghìn mã. Trước giờ chưa ai có thời gian làm việc đó. AI làm được trong vài phút. Đoán trước, rồi bấm vào từng thẻ để lật.</p>
+    <div class="hai">
+      <button type="button" class="lat" aria-pressed="false"><span class="truoc"><b>Có người đọc quy luật cho bạn?</b><span>Bấm để lật</span></span><span class="sau"><b>Học thuộc</b><span>Bạn chỉ biết những gì người khác kể. Gặp mã lạ là bí, lại phải đi hỏi.</span></span></button>
+      <button type="button" class="lat" aria-pressed="false"><span class="truoc"><b>Cho AI tự học?</b><span>Bấm để lật</span></span><span class="sau"><b>AI tự học</b><span>Bạn đưa tài liệu và kể bối cảnh. AI tự tìm quy luật, kèm bằng chứng. Bạn kiểm lại và dạy thêm kinh nghiệm nghề.</span></span></button>
+    </div>
+  </section>
+
+  <section class="man">
+    <h3>AI là đồng nghiệp biết tự học</h3>
+    <p>Trong bài này, bạn không đọc quy luật cho AI chép. Bạn làm 4 việc:</p>
+    <div class="thenho">
+      <div><b>Đưa tài liệu</b><span>File thật, đầy đủ. AI đọc hết, không bỏ dòng nào.</span></div>
+      <div><b>Kể bối cảnh</b><span>Ai sẽ dùng kết quả, họ cần những thông tin gì.</span></div>
+      <div><b>Đòi bằng chứng</b><span>Mỗi quy luật đúng trên bao nhiêu mã, sai ở mã nào.</span></div>
+      <div><b>Trả lời câu hỏi</b><span>AI hỏi lại là dấu hiệu tốt: nó không tự đoán. Bạn trả lời bằng kinh nghiệm nghề.</span></div>
+    </div>
+  </section>
+
+  <section class="man">
+    <h3>Trước khi bắt đầu: xem còn bao nhiêu lượt dùng</h3>
+    <p>Bài 3 bắt AI đọc cả nghìn mã hàng nhiều lần, nên tốn lượt hơn hẳn Bài 1 và Bài 2. Gói miễn phí chỉ có <b>Gemini 4 Hydrogen</b>, lượt dùng tính <b>theo tuần</b>. Hết lượt thì phải chờ đến tuần sau, không đổi sang model khác được (các model khác ghi <b>Paid Pro</b> là phải trả phí).</p>
+    <ol class="buoc">
+      <li><span>Bấm vào ô model dưới ô chat, chọn <span class="nut">View Usage</span> (Xem lượt dùng).</span></li>
+      <li><span>Xem dòng <b>Gemini Models</b>: còn bao nhiêu phần trăm, bao lâu nữa có lượt mới.</span></li>
+    </ol>
+    <div class="thay"><b>Bạn sẽ thấy</b>Dòng <b>Gemini Models</b> ghi số phần trăm còn lại, ví dụ <b>85% left</b>, và <b>Weekly limit, resets in…</b> (Giới hạn tuần, có lượt mới sau…).</div>
+    <div class="note warn"><b>Nên làm Bài 3 khi còn nhiều lượt</b><br>Tuần này đã dùng nhiều thì để Bài 3 sang đầu tuần sau, khi lượt mới về. Làm liền một mạch Phần 1 đến Phần 4 sẽ đỡ bị đứt giữa chừng. Giữ mức <b>Medium</b>: đáp án trong bài được kiểm ở mức này, chuyển sang <b>Low</b> thì AI nghĩ ít hơn, dễ bỏ sót quy luật.</div>
+    <details class="dapan-an"><summary>Nếu đang làm thì báo hết lượt</summary><div>
+      <p>AI hiện dòng <b>Individual quota reached</b> hoặc <b>Model quota reached</b> (Đã hết lượt). Bạn đừng lo:</p>
+      <ul class="gon">
+        <li>Các file AI đã làm vẫn còn nguyên trong thư mục <code>AI-CSKH</code>. Bấm <b>files changed</b> ngay dưới câu trả lời để xem AI kịp ghi những file nào.</li>
+        <li>Không bấm <span class="nut">Upgrade</span> (Nâng cấp), đó là mua gói trả phí.</li>
+        <li>Ghi lại bạn đang dở ở phần nào, bước nào. Khi có lượt mới, mở lại <b>đúng đoạn chat cũ</b> ở cột trái và dán lại câu lệnh của bước đang dở.</li>
+      </ul>
+    </div></details>
+  </section>
+
+  <section class="man">
+    <h3>Bước 1. Tải file Augges nhóm lọc</h3>
+    <p><span class="nhan-muc">Việc này là gì?</span> Bạn tải file danh sách hàng nhóm lọc xuất từ phần mềm Augges, khoảng 1.000 mã. Đây là file thật của công ty, chỉ dùng để học, không gửi ra ngoài.</p>
+    <ol class="buoc">
+      <li><span>Bấm vào link sau: <a href="https://drive.google.com/uc?export=download&amp;id=1sxQ3nYSwIqJGwu0xWncavtXM7nJoVkXj" download><b>Tải file Augges nhóm lọc</b></a>. File tự tải về máy.</span></li>
+      <li><span>Để nguyên file trong thư mục <b>Downloads</b> (Tải xuống), không đổi tên.</span></li>
+    </ol>
+    <div class="thay"><b>Bạn sẽ thấy</b>Trong thư mục Downloads có file <code>Augges-nhom-loc-T10.xls</code>.</div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 2. Mở đoạn chat chính, thử chế độ Turbo</h3>
+    <p>Ở Bài 1 và Bài 2, bạn dùng <span class="nut">Request Review</span> (Xin duyệt): trợ lý làm gì cũng hỏi bạn trước. Đến giờ bạn đã hiểu các hộp hỏi quyền. Bài 3 bạn thử <span class="nut">Turbo</span> (Tăng tốc): trợ lý tự chạy, không dừng lại hỏi.</p>
+    <ol class="buoc">
+      <li><span>Mở Antigravity. Bấm <span class="nut">New Conversation</span> (Đoạn chat mới).</span></li>
+      <li><span>Chỗ ngay trên ô chat phải ghi <b>AI-CSKH</b>. Dưới ô chat là <b>Gemini 4 Hydrogen</b> mức <b>Medium</b>.</span></li>
+      <li><span>Bấm vào ô <span class="nut">Request Review</span> dưới ô chat, chọn <span class="nut">Turbo</span>.</span></li>
+    </ol>
+    <div class="thay"><b>Bạn sẽ thấy</b>Đoạn chat mới, trống, ở dự án <b>AI-CSKH</b>, dưới ô chat ghi <b>Turbo</b>. Cả Bài 3 bạn làm trong đoạn chat này, trừ khi bài dặn mở đoạn chat mới.</div>
+    <div class="hai">
+      <button type="button" class="lat" aria-pressed="false"><span class="truoc"><b>Turbo khác gì Xin duyệt?</b><span>Bấm để lật</span></span><span class="sau"><b>Khác biệt</b><span>Không còn hộp hỏi quyền. Trợ lý tạo thư mục, chuyển file, cài công cụ liền một mạch, xong việc nhanh hơn hẳn.</span></span></button>
+      <button type="button" class="lat" aria-pressed="false"><span class="truoc"><b>Vậy phải giữ an toàn thế nào?</b><span>Bấm để lật</span></span><span class="sau"><b>Dặn trong câu lệnh</b><span>Trợ lý không hỏi nữa, nên câu lệnh phải dặn rõ: chỉ làm trong thư mục được giao, không xoá, không sửa file gốc. Câu lệnh đầu tiên của Bài 3 đã dặn sẵn cho cả đoạn chat.</span></span></button>
+    </div>
+    <div class="note warn"><b>Khi nào quay về Xin duyệt?</b><br>Việc lạ bạn chưa từng giao, hoặc việc có xoá file, thì chuyển lại <span class="nut">Request Review</span>. Turbo chỉ dùng cho việc bạn đã hiểu rõ.</div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 3. Giao việc học cho AI</h3>
+    <p>Bấm <b>Chép</b>, dán vào đoạn chat chính rồi bấm <b>Enter</b>. Đọc kỹ câu lệnh trước khi dán: để ý câu lệnh <b>không nói quy luật nào</b>, chỉ kể bối cảnh.</p>
+    <div class="lenh"><div class="dau"><span>Câu lệnh · dán vào đoạn chat chính</span><button type="button" data-chep>Chép</button></div>
+<pre>Tôi không rành kỹ thuật, hãy giúp tôi làm tất cả phần kỹ thuật, khi làm hãy giải thích cho tôi dễ hiểu. Chọn cách miễn phí hoặc ít tốn kém nhất. Đừng yêu cầu tôi làm gì, trừ khi đó là việc chắc chắn bạn không tự làm được.
+
+Tìm file "Augges-nhom-loc-T10.xls" trong thư mục Tải về (Downloads), chuyển vào thư mục AI-CSKH > DAU-VAO > BAI-3 trên Desktop. Chưa có thư mục BAI-3 thì bạn tạo mới giúp tôi.
+
+Bối cảnh: tôi làm chăm sóc khách hàng ở Phúc Long, công ty bán phụ tùng máy công trình. File này xuất từ phần mềm bán hàng Augges, là danh sách hàng nhóm lọc kèm giá. Tôi cần làm báo giá gửi nhân viên kinh doanh (KD), KD gửi lại cho khách. KD cần: Tên hàng, mã lắp lẫn Donaldson, Sakura, Chính hãng, Mã hàng (để lên đơn), Đơn vị tính, Số lượng/thùng, giá G1, G2, G3, giá G4 (mua 10-19 cái), G5 (mua từ 20 cái), Model máy, Quy cách.
+
+Việc của bạn bây giờ là HỌC, chưa làm báo giá. Hãy tự đọc kỹ toàn bộ file và tìm ra quy luật:
+1. Mỗi thông tin KD cần nằm ở đâu trong file, được ghi theo cách nào. Có thể nhiều thông tin nằm gộp trong cùng một cột.
+2. Mã hàng được đặt theo quy luật gì, từng đoạn trong mã có nghĩa gì.
+3. Có hàng nào không nên đưa vào báo giá không, vì sao.
+4. Những sản phẩm nào là cùng một loại nhưng khác thương hiệu.
+Với mỗi quy luật, hãy đưa bằng chứng: đúng trên bao nhiêu mã, có ngoại lệ thì nêu mã cụ thể. Không được đoán. Chỗ nào chưa chắc, hãy liệt kê thành câu hỏi để tôi trả lời.
+Trình bày thành bảng ngắn gọn, dễ hiểu.
+
+Quy tắc cho cả đoạn chat này: chỉ làm trong thư mục AI-CSKH trên Desktop, không xoá bất kỳ file nào, không sửa các file gốc trong DAU-VAO.</pre></div>
+    <div class="note"><b>Vì sao không nói luôn quy luật cho AI?</b><br>Bạn chỉ biết một phần quy luật. AI đọc hết 1.000 mã nên tìm được cả những điều chưa ai để ý. Bạn nói trước thì AI chỉ làm theo lời bạn, bỏ lỡ phần còn lại.</div>
+  </section>
+
+  <section class="man">
+    <h3>Trong lúc AI học</h3>
+    <p>AI có thể mất vài phút để đọc hết file. Bấm vào từng mục khi gặp đúng tình huống.</p>
+    <div class="hoi">
+      <details><summary>Vẫn có hộp hỏi quyền hiện ra</summary><div>
+        <p>Có thể ô chế độ vẫn đang là Request Review. Lần này cứ duyệt như Bài 1 (tạo thư mục, chuyển file, đọc file trong <code>BAI-3</code> là việc bạn đã giao). Trợ lý làm xong thì chuyển sang <span class="nut">Turbo</span> cho các bước sau.</p>
+      </div></details>
+      <details><summary>Trợ lý tự cài thêm công cụ đọc file Excel</summary><div>
+        <p>File .xls là định dạng Excel cũ, trợ lý cần công cụ miễn phí để đọc. Ở chế độ Turbo nó tự cài, không hỏi. Đây là việc bình thường.</p>
+      </div></details>
+      <details><summary>Hiện dòng "Model unavailable" (Model không khả dụng)</summary><div>
+        <p>Máy chủ của Google đang quá tải. Bạn cứ chờ, không gửi lại câu lệnh. Hết 9 lần thử vẫn lỗi thì đổi ô model sang Gemini 3.8 Flash rồi gửi lại.</p>
+      </div></details>
+    </div>
+    <div class="thay"><b>Bạn sẽ thấy</b>AI trả về một bảng quy luật (thông tin nào nằm ở đâu, mã hàng nghĩa là gì, hàng nào nên bỏ) và một danh sách câu hỏi cho bạn.</div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 4. Kiểm quy luật bằng mắt</h3>
+    <p><span class="nhan-muc">Việc này là gì?</span> AI nói có bằng chứng, nhưng bạn vẫn là người kiểm. Chỉ cần 3 mã.</p>
+    <ol class="buoc">
+      <li><span>Mở thư mục <code>AI-CSKH › DAU-VAO › BAI-3</code>, mở file Augges bằng Excel.</span></li>
+      <li><span>Chọn 3 dòng bất kỳ, nên chọn 3 loại lọc khác nhau.</span></li>
+      <li><span>Với mỗi dòng, áp quy luật của AI vào: tách tên hàng ra mã Sakura, Donaldson, model, quy cách có đúng không? Số lượng/thùng có đúng không? Thương hiệu có đúng không?</span></li>
+      <li><span>Dùng cả hiểu biết của bạn. Ví dụ bạn biết mã Sakura đầu A là lọc gió, đầu H là lọc thuỷ lực. AI nói khác thì AI sai.</span></li>
+    </ol>
+    <div class="neu"><b>Nếu AI nói sai</b>Nói rõ chỗ sai, kèm mã cụ thể, rồi bảo AI kiểm lại trên cả file. Ví dụ: "Mã 6FA0-F1OE-A-1313-S bạn tách model là 467, nhưng 467/455x232x147 là quy cách. Hãy sửa quy luật này và kiểm lại trên toàn bộ file."</div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 5. Trả lời câu AI hỏi</h3>
+    <p>AI hỏi là vì nó không muốn đoán. Bạn trả lời bằng kinh nghiệm của mình. Dưới đây là gợi ý cho các câu hay gặp. Câu của AI có thể viết khác, bạn chọn ý phù hợp.</p>
+    <div class="hoi">
+      <details><summary>Có hàng giá bằng 0 (hàng Mẫu, hàng BCF, HUAKONG…)</summary><div><p>"Hàng giá bằng 0 thì không đưa vào báo giá."</p></div></details>
+      <details><summary>Tên hàng chỉ ghi "Lọc dầu", không rõ lọc nhớt hay lọc nhiên liệu</summary><div><p>"Xem đầu mã Sakura: C là lọc nhớt, FC, SFC, EF là lọc dầu nhiên liệu. Không có mã Sakura thì xếp vào mục Khác."</p></div></details>
+      <details><summary>Tên hàng không ghi thương hiệu ở cuối</summary><div><p>"Xem thương hiệu trong mã hàng, đúng như quy luật mã hàng bạn đã tìm."</p></div></details>
+      <details><summary>Cùng sản phẩm có cả mã cũ và mã mới</summary><div><p>"Ưu tiên mã mới. Mã cũ bắt đầu bằng số (ví dụ 161, 167), mã mới có cả chữ và số (ví dụ 6F…). Sản phẩm nào có cả hai thì báo giá chỉ giữ mã mới. Mã cũ không có mã mới tương ứng thì vẫn giữ."</p></div></details>
+      <details><summary>Có đưa phụ kiện (đế lọc, nắp cốc, cốc lọc, bầu lọc) vào không</summary><div><p>"Cứ đưa đủ, gom vào một mục riêng 'Phụ kiện và hàng khác' ở cuối. KD tự xoá nếu không cần."</p></div></details>
+      <details><summary>JPM và OEM HD cùng mã Donaldson, cùng giá</summary><div><p>"Đây là 2 thương hiệu khác nhau: cùng chất lượng, cùng nhà cung cấp, nhưng phân phối cho các thị trường khác nhau. Giữ cả hai."</p></div></details>
+      <details><summary>Có đưa giá G6 vào không / G4 trong Augges lệch với Ghi chú</summary><div><p>"Có, mã nào có G6 thì đưa vào. Augges đã có sẵn G4, G5 thì lấy số của Augges; chỉ tính từ Ghi chú khi Augges để trống."</p></div></details>
+      <details><summary>Hàng không có số lượng/thùng, hoặc không có Ghi chú</summary><div><p>"Để trống, không tự điền."</p></div></details>
+      <details><summary>AI hỏi cách trình bày file báo giá (chia trang, tách cột, lưu ở đâu)</summary><div><p>"Về cách trình bày file, tôi sẽ gửi yêu cầu chi tiết ở bước làm báo giá." Phần 2 có sẵn câu lệnh ghi đủ các ý này. Nếu AI đề xuất tô màu ô có số bất thường để nhắc KD, bạn đồng ý.</p></div></details>
+      <details><summary>Câu bạn không chắc câu trả lời</summary><div><p>"Tôi chưa chắc. Bạn ghi lại câu hỏi này, tôi sẽ hỏi trưởng phòng." Không trả lời bừa: AI sẽ tin và làm theo.</p></div></details>
+    </div>
+    <div class="lenh"><div class="dau"><span>Mẫu trả lời · sửa phần trong ngoặc vuông rồi dán</span><button type="button" data-chep>Chép</button></div>
+<pre>Tôi trả lời các câu hỏi của bạn như sau:
+1. [câu trả lời cho câu hỏi 1]
+2. [câu trả lời cho câu hỏi 2]
+3. [câu trả lời cho câu hỏi 3]
+Hãy cập nhật bảng quy luật theo các câu trả lời này. Nếu còn chỗ chưa rõ, hỏi tiếp tôi.</pre></div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 6. Đòi AI kiểm chứng điều quan trọng nhất</h3>
+    <p>Quy luật nào ảnh hưởng trực tiếp tới giá báo cho khách thì không được sai. Ở đây là cách tính <b>G4, G5</b>: nhiều mã trong Augges để G4, G5 bằng 0, nhưng cột Ghi chú lại có những dòng như "10-19=10;20=20".</p>
+    <p>Dù AI đã nhắc tới quy luật này ở Bước 3 hay chưa, bạn vẫn đòi AI <b>chứng minh trên từng mã</b>:</p>
+    <div class="lenh"><div class="dau"><span>Câu lệnh · dán vào đoạn chat chính</span><button type="button" data-chep>Chép</button></div>
+<pre>Cột Ghi chú có những dòng như "10-19=10;20=20". Cột này có liên quan tới giá G4, G5 không? Hãy kiểm trên các mã đã có sẵn G4, G5 trong file: quy luật đúng với bao nhiêu mã, sai ở mã nào (liệt kê đủ các mã sai kèm số liệu). Với các mã đang để G4, G5 bằng 0, có tính ra được không?</pre></div>
+    <div class="thay"><b>Bạn sẽ thấy</b>AI đưa công thức: G4 = G3 trừ số đứng trước (tính bằng nghìn đồng), G5 = G3 trừ số đứng sau. Quy luật đúng với 558 trên 574 mã, AI liệt kê đủ 16 mã lệch. 261 mã đang bằng 0 tính được từ Ghi chú, 148 mã không có Ghi chú thì không tính được.</div>
+    <div class="hai">
+      <button type="button" class="lat" aria-pressed="false"><span class="truoc"><b>AI đã nói đúng rồi, sao còn bắt kiểm?</b><span>Bấm để lật</span></span><span class="sau"><b>Nói đúng chưa đủ</b><span>"Đúng" chung chung có thể đang giấu vài mã sai. Bắt AI liệt kê từng mã lệch, bạn mới biết chỗ nào cần để ý trước khi báo giá cho khách.</span></span></button>
+      <button type="button" class="lat" aria-pressed="false"><span class="truoc"><b>Mã lệch thì lấy số nào?</b><span>Bấm để lật</span></span><span class="sau"><b>Lấy số của Augges</b><span>Augges đã có sẵn G4, G5 thì dùng số của Augges, vì Ghi chú có thể chưa được cập nhật. Chỉ tính từ Ghi chú khi Augges để trống.</span></span></button>
+    </div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 7. Cùng sản phẩm, khác thương hiệu</h3>
+    <p>Một sản phẩm, ví dụ bộ lọc gió A-5639-S, có thể có cả hàng OEM, OEM HD, JPM và KRC. Mỗi loại là một mã hàng, một giá. Trong báo giá, mỗi mã hàng nằm một dòng. KD cần thấy các thương hiệu của cùng sản phẩm <b>nằm liền nhau</b> để so giá cho khách.</p>
+    <div class="lenh"><div class="dau"><span>Câu lệnh · dán vào đoạn chat chính</span><button type="button" data-chep>Chép</button></div>
+<pre>Có những sản phẩm cùng mã lắp lẫn nhưng khác thương hiệu (OEM, OEM HD, JPM, KRC). Trong báo giá, tôi muốn mỗi mã hàng một dòng, các thương hiệu của cùng một sản phẩm xếp liền nhau để KD dễ so giá. Bạn đề xuất cách nhận ra "cùng một sản phẩm" và cách xếp, cho tôi xem 2 ví dụ. Chưa làm file.</pre></div>
+    <div class="thay"><b>Bạn sẽ thấy</b>AI đề xuất cách nhận ra cùng sản phẩm (thường dựa vào mã Sakura hoặc Donaldson), kèm 2 ví dụ. Thấy hợp lý thì trả lời "Đồng ý". Chưa hợp lý thì nói rõ bạn muốn xếp thế nào.</div>
+  </section>
+
+  <section class="man">
+    <h3>Kiểm tra trước khi sang Phần 2</h3>
+    <div class="dapan"><span class="tde">Đạt khi</span>
+      <ul class="gon">
+        <li>File Augges đã nằm trong <code>DAU-VAO › BAI-3</code>.</li>
+        <li>AI có bảng quy luật, bạn đã kiểm 3 mã bằng mắt.</li>
+        <li>AI đã tìm ra cách tính G4, G5 từ cột Ghi chú.</li>
+        <li>Các câu AI hỏi đã được trả lời.</li>
+      </ul>
+    </div>
+    <details class="dapan-an"><summary>Xem bảng quy luật tham khảo (sau khi AI đã làm xong)</summary><div>
+      <p class="nho">AI có thể diễn đạt khác hoặc tìm ra thêm điều mới. Quan trọng là các ý chính dưới đây đều có.</p>
+      <div class="bang"><table>
+        <tr><th>Quy luật</th><th>Nội dung</th></tr>
+        <tr><td>Tên hàng</td><td>Gộp nhiều thông tin: <b>loại hàng</b>, mã Sakura / mã Donaldson / model máy, rồi <b>quy cách</b>, cuối cùng là <b>thương hiệu</b>. Ví dụ: Bộ lọc gió · A-1313-S / P500700 + P124046 / PC300-6 · 467/455x232x147 · OEM. Mã chính hãng chỉ có ở một số ít mã.</td></tr>
+        <tr><td>Số lượng/thùng</td><td>Trong cột Qui cách, số sau chữ <code>SL1T=</code>. Nhiều mã không có.</td></tr>
+        <tr><td>G4, G5</td><td>Lấy ở Giá bán 4, 5. Nếu bằng 0 thì tính từ Ghi chú "10-19=a;20=b": G4 = G3 − a nghìn, G5 = G3 − b nghìn. Có 16 mã ngoại lệ. Có 19 mã có thêm G6.</td></tr>
+        <tr><td>Thương hiệu trong mã hàng</td><td>Mã mới đầu 6F: đoạn thứ hai có OE = OEM, OH = OEM HD, KC = KRC, JM = JPM. Mã cũ: đuôi 113OEM = OEM, đuôi ITR = ITR.</td></tr>
+        <tr><td>Loại lọc theo mã Sakura</td><td>A = lọc gió, C = lọc nhớt, FC, SFC, EF = lọc nhiên liệu, H = lọc thuỷ lực.</td></tr>
+        <tr><td>Hàng không đưa vào</td><td>22 mã giá bằng 0, trong đó 6 mã là hàng Mẫu.</td></tr>
+        <tr><td>Mã cũ và mã mới</td><td>Mã cũ bắt đầu bằng số (161 đến 170), mã mới có chữ (6F…). Mã mới: 4 ký tự đầu cho biết nhóm lọc (6FA gió, 6FO nhớt, 6FF nhiên liệu, 6FH thuỷ lực). Nhiều sản phẩm có cả hai mã cùng giá: ưu tiên mã mới.</td></tr>
+        <tr><td>Phụ kiện</td><td>Khoảng 130 mã đế lọc, nắp cốc, cốc lọc, bầu lọc: đưa đủ, gom vào mục cuối.</td></tr>
+        <tr><td>JPM và OEM HD</td><td>Nhiều cặp cùng mã Donaldson, cùng giá, nhưng là 2 thương hiệu khác nhau cho 2 thị trường: giữ cả hai.</td></tr>
+        <tr><td>Mã dính dấu cách</td><td>Mã hàng trong Augges có dấu cách thừa ở cuối, cần bỏ đi.</td></tr>
+        <tr><td>Cùng sản phẩm, khác thương hiệu</td><td>Hơn 100 sản phẩm có từ 2 thương hiệu trở lên, nhận ra nhờ cùng mã Sakura hoặc Donaldson.</td></tr>
+      </table></div>
+    </div></details>
+    <div class="hanhdong">
+      <button type="button" class="btn" data-xong-phan="3-1">Tôi đã làm xong Phần 1</button>
+      <a class="btn vien" href="#bai-3-2" data-sau-xong hidden>Sang Phần 2 →</a>
+    </div>
+  </section>
+</article>
+
+<!-- BÀI 3 · PHẦN 2 -->
+<article class="bai" id="bai-3-2" data-bai="3-2">
+  <header class="dau-bai"><span class="nhan">Bài 3 · Phần 2 · khoảng 15 phút</span><h1>Làm báo giá cho KD và sửa theo ý mình</h1>
+    <div class="tiendo"><div class="thanh"><i data-thanh-bai></i></div><span data-so-man></span></div></header>
+
+  <section class="man">
+    <div class="ketqua"><b>Sau phần này bạn có:</b>
+      <ul class="gon" style="margin-top:6px">
+        <li>File báo giá nhóm lọc 3 trang G1, G2, G3 cho 3 nhóm khách, đủ thông tin KD cần.</li>
+        <li>Cách sửa file bằng lời: nói rõ muốn gì, AI làm.</li>
+      </ul>
+    </div>
+    <p class="nho">Bạn làm tiếp trong đoạn chat chính của Phần 1. AI vẫn nhớ mọi quy luật vừa học trong đoạn chat này.</p>
+  </section>
+
+  <section class="man">
+    <h3>File báo giá gửi KD trông thế nào?</h3>
+    <p>CSKH gửi báo giá cho KD phụ trách khách. KD gửi lại cho khách. Khách được hưởng mức giá nào thì KD lấy trang đó: <b>G1</b>, <b>G2</b> hoặc <b>G3</b>. Trang nào cũng có G4, G5 vì hai mức này áp dụng cho mọi khách.</p>
+    <div class="bang"><table>
+      <tr><th>Cột</th><th>Ví dụ một dòng ở trang G1</th></tr>
+      <tr><td>Tên hàng</td><td>Bộ lọc gió</td></tr>
+      <tr><td>Donaldson</td><td>P500700 + P124046</td></tr>
+      <tr><td>Sakura</td><td>A-1313-S</td></tr>
+      <tr><td>Chính hãng</td><td>(để trống: tên hàng không có mã chính hãng)</td></tr>
+      <tr><td>Thương hiệu</td><td>OEM</td></tr>
+      <tr><td>Mã hàng</td><td>6FA0-F1OE-A-1313-S</td></tr>
+      <tr><td>ĐVT</td><td>Bộ</td></tr>
+      <tr><td>SL/thùng</td><td>6</td></tr>
+      <tr><td>G1 (trang G1)</td><td>526</td></tr>
+      <tr><td>G4 (10-19 cái)</td><td>428</td></tr>
+      <tr><td>G5 (từ 20 cái)</td><td>418</td></tr>
+      <tr><td>G6</td><td>(để trống)</td></tr>
+      <tr><td>Model máy</td><td>PC300-6</td></tr>
+      <tr><td>Quy cách</td><td>467/455x232x147</td></tr>
+    </table></div>
+    <p class="nho">Giá ghi theo nghìn đồng, giống mẫu báo giá đang dùng: 526 nghĩa là 526.000 đồng.</p>
+  </section>
+
+  <section class="man">
+    <h3>Bước 1. Bảo AI trình bày kế hoạch trước</h3>
+    <p>Việc lớn thì để AI nói cách làm trước, bạn duyệt rồi mới cho làm. Sửa kế hoạch dễ hơn sửa file.</p>
+    <div class="lenh"><div class="dau"><span>Câu lệnh · dán vào đoạn chat chính</span><button type="button" data-chep>Chép</button></div>
+<pre>Dựa trên các quy luật chúng ta vừa thống nhất, hãy lập kế hoạch làm file báo giá gửi KD từ file Augges trong BAI-3. CHƯA LÀM, chỉ trình bày kế hoạch để tôi duyệt.
+Yêu cầu file:
+- Một file Excel, 3 trang tên G1, G2, G3 cho 3 nhóm khách. Mỗi trang có mức giá của trang đó, cùng G4, G5 (và G6 nếu có).
+- Các cột theo thứ tự: Tên hàng, Donaldson, Sakura, Chính hãng, Thương hiệu, Mã hàng, ĐVT, SL/thùng, Giá (G1 hoặc G2 hoặc G3 tuỳ trang), G4 (10-19 cái), G5 (từ 20 cái), G6, Model máy, Quy cách.
+- Cột Tên hàng chỉ ghi tên ngắn (ví dụ "Bộ lọc gió"). Mã lắp lẫn, model, quy cách, thương hiệu đã tách ra cột riêng thì không lặp lại trong Tên hàng.
+- Mỗi dòng một mã hàng. Chia mục theo loại: A Lọc gió, B Lọc nhớt, C Lọc dầu nhiên liệu, D Lọc thủy lực, E Phụ kiện và hàng khác. Các thương hiệu của cùng sản phẩm xếp liền nhau.
+- Sản phẩm có cả mã cũ và mã mới thì chỉ giữ mã mới.
+- Giá ghi theo nghìn đồng (526.000 đồng ghi 526).
+- Ô nào không có thông tin thì để trống, không tự đoán.
+- Lưu vào AI-CSKH > KET-QUA > BAI-3 trên Desktop, tên file "Bao-gia-loc-cho-KD.xlsx". Chưa có thư mục thì tạo mới.
+Khi tôi duyệt và bạn làm xong, báo cho tôi mỗi trang có bao nhiêu dòng hàng, bao nhiêu mã bị loại và vì sao.</pre></div>
+    <div class="thay"><b>Bạn sẽ thấy</b>AI trình bày kế hoạch: các trang, các cột, mỗi cột lấy từ đâu, cách tính G4, G5, hàng nào bị loại, khoảng bao nhiêu dòng.</div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 2. Duyệt kế hoạch, cho AI làm</h3>
+    <ol class="buoc">
+      <li><span>Đọc kế hoạch. Để ý 3 chỗ: hàng giá 0 có bị loại không, G4, G5 tính có đúng như đã thống nhất không, ô thiếu thông tin có để trống không.</span></li>
+      <li><span>Chưa ổn chỗ nào thì nói rõ chỗ đó để AI sửa kế hoạch. AI có thể hỏi nên xếp vài mã lẻ vào mục nào: bạn trả lời theo hiểu biết của mình, không ảnh hưởng đáp án.</span></li>
+      <li><span>Ổn rồi thì gõ <b>Duyệt</b> rồi bấm Enter. AI thường hỏi "xác nhận Duyệt", bạn chỉ cần gõ đúng chữ đó.</span></li>
+    </ol>
+    <div class="thay"><b>Bạn sẽ thấy</b>Trong <code>AI-CSKH › KET-QUA › BAI-3</code> có file <code>Bao-gia-loc-cho-KD.xlsx</code>, mở ra có 3 trang G1, G2, G3.</div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 3. Tự kiểm kết quả</h3>
+    <p>Mở file báo giá và file Augges cạnh nhau. Làm đủ 5 việc trước khi xem đáp án.</p>
+    <ol class="buoc">
+      <li><span>Trang G1, tìm mã <b>6FA0-F1OE-A-1313-S</b> (bấm Ctrl + F). So từng cột với dòng mẫu ở màn "File báo giá gửi KD trông thế nào?".</span></li>
+      <li><span>Tìm mã <b>6FOC-F600-C-1316</b>. Đây là hàng Mẫu giá 0, <b>không được</b> có trong báo giá.</span></li>
+      <li><span>Tìm mã <b>166-2S-1286-ITR</b>. Mã này không có Ghi chú nên G4, G5 phải <b>để trống</b>.</span></li>
+      <li><span>Tìm mã <b>161-EF-2702-113OEM</b>. Đây là mã cũ đã có mã mới <b>6FFF-6AOEM-EF-2702</b>, nên mã cũ <b>không được</b> có, mã mới phải có.</span></li>
+      <li><span>Sang trang G3, tìm lại mã 6FA0-F1OE-A-1313-S. Cột giá phải là G3, không phải G1.</span></li>
+    </ol>
+    <details class="dapan-an"><summary>Xem đáp án (sau khi đã tự kiểm)</summary><div>
+      <div class="bang"><table>
+        <tr><th>Kiểm</th><th>Đáp án đúng</th></tr>
+        <tr><td>Số dòng hàng mỗi trang</td><td>Khoảng 920 đến 960 dòng: file Augges có 1.041 mã, bỏ 22 mã giá 0, bỏ thêm các mã cũ đã có mã mới (khoảng 60 đến 95 mã, tuỳ cách AI ghép cặp)</td></tr>
+        <tr><td>6FA0-F1OE-A-1313-S</td><td>G1 526, G2 482, G3 438, G4 428, G5 418. SL/thùng 6. Sakura A-1313-S, Donaldson P500700 + P124046 (ngăn bằng dấu / cũng được), model PC300-6, quy cách 467/455x232x147 (ghi thêm dạng H=467/455, D=232, d=147 lấy từ cột Qui cách cũng được)</td></tr>
+        <tr><td>6FOC-F600-C-1316</td><td>Không có trong báo giá</td></tr>
+        <tr><td>166-2S-1286-ITR</td><td>Vẫn có (mã cũ nhưng không có mã mới tương ứng). G1 250, G4 và G5 để trống</td></tr>
+        <tr><td>161-EF-2702-113OEM</td><td>Không có. Thay bằng mã mới 6FFF-6AOEM-EF-2702, G1 101</td></tr>
+        <tr><td>G4, G5</td><td>Đếm trên toàn file Augges: 610 mã có sẵn G4, 261 mã tính từ Ghi chú, 148 mã không có. Nếu AI đếm sau khi đã bỏ mã cũ thì số nhỏ hơn (ví dụ 598 và 211), vẫn đúng</td></tr>
+        <tr><td>G6</td><td>19 mã có G6 (đều là hàng JPM)</td></tr>
+        <tr><td>Mã đáng chú ý</td><td>6FFS-F1OE-SFC-56030: Augges ghi G5 (226) cao hơn G4 (224), nhiều khả năng nhập sai. Báo giá giữ số của Augges, AI nên báo lại cho bạn</td></tr>
+      </table></div>
+      <p class="nho">Nếu bạn quyết định khác ở Phần 1 (ví dụ giữ một số hàng giá 0), số dòng sẽ lệch thêm. Không sao, miễn là bạn biết vì sao lệch.</p>
+    </div></details>
+  </section>
+
+  <section class="man">
+    <h3>Bước 4. Sửa file bằng lời</h3>
+    <p><span class="nhan-muc">Việc này là gì?</span> Bạn không cần biết Excel giỏi. Muốn file trông thế nào, bạn nói rõ, AI làm.</p>
+    <div class="lenh"><div class="dau"><span>Câu lệnh · dán vào đoạn chat chính</span><button type="button" data-chep>Chép</button></div>
+<pre>Sửa file Bao-gia-loc-cho-KD.xlsx giúp tôi, làm cho cả 3 trang:
+1. Dòng tiêu đề tô nền vàng, chữ đậm. Khi cuộn xuống, dòng tiêu đề luôn đứng yên ở trên.
+2. Dòng tên mục (A, B, C, D, E) tô nền xanh nhạt, chữ đậm.
+3. Đưa cột Mã hàng lên ngay sau cột Tên hàng.
+Làm xong, báo cho tôi.</pre></div>
+    <p><b>Đến lượt bạn:</b> tự nghĩ thêm một yêu cầu sửa theo ý mình rồi gửi cho AI. Ví dụ: chỉnh độ rộng cột cho dễ đọc, sắp các dòng trong từng mục theo model máy, thêm dòng tiêu đề "BÁO GIÁ LỌC" ở đầu mỗi trang.</p>
+    <div class="thay"><b>Bạn sẽ thấy</b>Mở lại file: tiêu đề nền vàng, dòng mục nền xanh, cột Mã hàng đứng sau Tên hàng, và có thêm thay đổi bạn tự yêu cầu.</div>
+    <div class="note"><b>Sửa xong, kiểm lại số liệu</b><br>Khi chuyển cột, AI có thể làm xô lệch dữ liệu. Tìm lại mã 6FA0-F1OE-A-1313-S: trang G1 vẫn phải là 526, G4 428, G5 418, và số dòng không đổi.</div>
+    <div class="neu"><b>Nếu file đang mở trong Excel</b>AI không lưu được file đang mở. Đóng file trong Excel rồi bảo AI làm lại.</div>
+  </section>
+
+  <section class="man">
+    <h3>Kiểm tra trước khi sang Phần 3</h3>
+    <div class="dapan"><span class="tde">Đạt khi</span>
+      <ul class="gon">
+        <li>Có file <code>Bao-gia-loc-cho-KD.xlsx</code> 3 trang, mỗi trang khoảng 920 đến 960 dòng hàng.</li>
+        <li>5 mã ở Bước 3 đều đúng đáp án.</li>
+        <li>File đã được sửa theo các yêu cầu ở Bước 4.</li>
+      </ul>
+    </div>
+    <div class="hanhdong">
+      <button type="button" class="btn" data-xong-phan="3-2">Tôi đã làm xong Phần 2</button>
+      <a class="btn vien" href="#bai-3-3" data-sau-xong hidden>Sang Phần 3 →</a>
+    </div>
+  </section>
+</article>
+
+<!-- BÀI 3 · PHẦN 3 -->
+<article class="bai" id="bai-3-3" data-bai="3-3">
+  <header class="dau-bai"><span class="nhan">Bài 3 · Phần 3 · khoảng 15 phút</span><h1>Nhờ AI soát lỗi file của mình</h1>
+    <div class="tiendo"><div class="thanh"><i data-thanh-bai></i></div><span data-so-man></span></div></header>
+
+  <section class="man">
+    <div class="ketqua"><b>Sau phần này bạn có:</b>
+      <ul class="gon" style="margin-top:6px">
+        <li>Bảng lỗi của mẫu báo giá lọc cũ, chia theo loại, có vị trí từng ô.</li>
+        <li>Thói quen: làm xong file nào cũng nhờ AI soát trước khi gửi.</li>
+      </ul>
+    </div>
+    <p class="nho">Vẫn làm trong đoạn chat chính. AI cần các quy luật vừa học để soát.</p>
+  </section>
+
+  <section class="man">
+    <h3>Người làm cũng sai</h3>
+    <p>Mẫu báo giá lọc đang dùng do người làm tay, sửa qua nhiều lần, có khoảng 600 mã trên 3 trang. Bạn có chắc trong đó không có ô nào sai?</p>
+    <div class="hai">
+      <button type="button" class="lat" aria-pressed="false"><span class="truoc"><b>Tự dò bằng mắt?</b><span>Bấm để lật</span></span><span class="sau"><b>Dò bằng mắt</b><span>So từng ô với Augges, 600 mã nhân 3 trang. Mất cả ngày, càng về sau càng dễ sót.</span></span></button>
+      <button type="button" class="lat" aria-pressed="false"><span class="truoc"><b>Nhờ AI soát?</b><span>Bấm để lật</span></span><span class="sau"><b>AI soát</b><span>AI dùng quy luật vừa học, so từng ô với Augges trong vài phút. Bạn kiểm vài lỗi và quyết định sửa gì.</span></span></button>
+    </div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 1. Tải mẫu báo giá cũ</h3>
+    <ol class="buoc">
+      <li><span>Bấm vào link sau: <a href="https://drive.google.com/uc?export=download&amp;id=1CzNufDwMAbzedYKZiPeqWSSm-3nFy5uI" download><b>Tải mẫu báo giá lọc cũ</b></a>.</span></li>
+      <li><span>Để nguyên file trong thư mục <b>Downloads</b>, không đổi tên.</span></li>
+    </ol>
+    <div class="thay"><b>Bạn sẽ thấy</b>Trong Downloads có file <code>BG_PA2_THEO-MA-LOC.xlsx</code>.</div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 2. Giao việc soát lỗi</h3>
+    <div class="lenh"><div class="dau"><span>Câu lệnh · dán vào đoạn chat chính</span><button type="button" data-chep>Chép</button></div>
+<pre>Tìm file "BG_PA2_THEO-MA-LOC.xlsx" trong thư mục Tải về (Downloads), chuyển vào AI-CSKH > DAU-VAO > BAI-3.
+Đây là mẫu báo giá nhóm lọc cũ do người làm tay. Hãy dùng các quy luật hàng hoá bạn vừa học, soát file này so với file Augges trong BAI-3 và tìm các điểm sai. Ví dụ: mã không có trong Augges, mã đặt nhầm dòng, một mã lặp lại ở nhiều dòng, giá lệch với Augges, ô có mã mà thiếu giá, và các lỗi khác bạn phát hiện.
+Ghi vị trí từng lỗi (tên trang và ô), chia theo loại lỗi, ghi mức chắc chắn: "chắc chắn" hoặc "cần người kiểm".
+Lưu bảng lỗi thành file "Bang-loi-mau-loc.xlsx" trong AI-CSKH > KET-QUA > BAI-3.
+TUYỆT ĐỐI KHÔNG SỬA file mẫu. Làm xong, tóm tắt cho tôi mỗi loại lỗi có bao nhiêu.</pre></div>
+    <div class="note"><b>Vì sao dặn không tự sửa?</b><br>Có lỗi AI chắc chắn, ví dụ giá lệch Augges. Có lỗi chỉ người trong nghề mới quyết được, ví dụ dòng ghi bộ lọc nhưng mã lại là vỏ lọc. AI tìm, bạn quyết.</div>
+    <div class="thay"><b>Bạn sẽ thấy</b>AI tóm tắt các loại lỗi và số lượng. Trong <code>KET-QUA › BAI-3</code> có file <code>Bang-loi-mau-loc.xlsx</code>.</div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 3. Kiểm 3 lỗi bằng mắt</h3>
+    <p>Mở file mẫu trong <code>DAU-VAO › BAI-3</code> và bảng lỗi của AI. Tìm 3 lỗi dưới đây xem AI có bắt được không.</p>
+    <ol class="buoc">
+      <li><span>Trang G1, dòng 7: tên hàng ghi <b>Bộ lọc gió</b> A-7939-S, nhưng ô P7 lại ghi mã <b>6FA1-F1OE-A-7939</b>. Trong Augges, mã này là <b>Vỏ lọc gió</b>. Giá ô H7 ghi 334, Augges ghi 254 (giá của vỏ).</span></li>
+      <li><span>Trang G1, ô H12: mã 6FA0-6AOEM-A-7805-S, mẫu ghi <b>319</b>, Augges ghi G1 là <b>326</b>.</span></li>
+      <li><span>Mã <b>6FA1-F9KC-A-5639</b> lặp lại ở 4 dòng, từ ô R14 đến R17.</span></li>
+    </ol>
+    <details class="dapan-an"><summary>Xem đáp án (sau khi đã tự kiểm)</summary><div>
+      <div class="bang"><table>
+        <tr><th>Loại lỗi trong mẫu cũ</th><th>Số lượng (đếm theo từng trang)</th></tr>
+        <tr><td>Mã không có trong Augges</td><td>155 mã, nằm ở 168 ô</td></tr>
+        <tr><td>Dòng ghi bộ lọc nhưng mã là vỏ lọc (hoặc ngược lại)</td><td>54 mã, nằm ở 64 ô</td></tr>
+        <tr><td>Một mã lặp lại ở nhiều dòng</td><td>58 mã, nằm ở 137 ô</td></tr>
+        <tr><td>Giá lệch Augges</td><td>Cột giá G1/G2/G3: khoảng 150 đến 180 ô. Cột G4, G5: 338 ô. AI có thể cộng gộp: khoảng 507 ô mỗi trang</td></tr>
+        <tr><td>Có mã nhưng ô giá để trống, trong khi Augges có giá</td><td>Cột giá: 133 ô. Tính cả G4, G5: khoảng 390 đến 400 ô</td></tr>
+        <tr><td>Có giá nhưng không có mã</td><td>4 dòng (12 ô nếu tính cả G4, G5)</td></tr>
+        <tr><td>Cột mã xếp OEM, HD, KRC nhưng cột giá xếp HD, OEM, KRC</td><td>Cả file, dễ nhìn nhầm giá</td></tr>
+        <tr><td>AI có thể tìm thêm</td><td>Sai số lượng/thùng, sai ĐVT so với Augges, mã khác Sakura/Donaldson với tên dòng. Đúng ra nên ghi "cần người kiểm"</td></tr>
+      </table></div>
+      <p class="nho">AI có thể đếm theo ô hay theo mã, theo từng trang hay cả file, nên số có thể khác bảng trên. Quan trọng là đủ các loại lỗi chính, và 3 lỗi bạn kiểm đều có trong bảng. Lỗi ở ô H7 có thể được xếp vào loại "giá lệch": đúng, vì dòng này vừa sai mã vừa lệch giá.</p>
+    </div></details>
+  </section>
+
+  <section class="man">
+    <h3>Bước 4. Duyệt từng loại lỗi</h3>
+    <p>Loại lỗi chắc chắn thì cho AI sửa. Loại cần hỏi người khác thì để lại cho người phụ trách mẫu. Sửa trên <b>bản sao</b>, giữ nguyên file gốc.</p>
+    <div class="lenh"><div class="dau"><span>Câu lệnh · dán vào đoạn chat chính</span><button type="button" data-chep>Chép</button></div>
+<pre>Tôi duyệt như sau:
+- Giá lệch với Augges và ô thiếu giá: chắc chắn. Tạo bản sao file mẫu tên "BG_PA2_da-sua-gia.xlsx" trong KET-QUA > BAI-3, cập nhật giá theo Augges trên bản sao. KHÔNG cập nhật giá ở các dòng có mã đặt nhầm (bộ và vỏ), vì giá đó đang theo mã sai.
+- Các loại lỗi còn lại: cần người phụ trách mẫu kiểm. Bạn không sửa, giữ trong bảng lỗi.
+Giữ nguyên file mẫu gốc. Làm xong, báo cho tôi đã sửa bao nhiêu ô.</pre></div>
+    <div class="thay"><b>Bạn sẽ thấy</b>Trong <code>KET-QUA › BAI-3</code> có thêm file <code>BG_PA2_da-sua-gia.xlsx</code>. Bảng lỗi để gửi người phụ trách mẫu.</div>
+    <div class="note"><b>Thói quen nên giữ</b><br>Làm xong file nào, trước khi gửi KD, bạn nhờ AI soát: "Hãy soát file [tên file] theo các quy luật đã học, liệt kê lỗi, không tự sửa."</div>
+  </section>
+
+  <section class="man">
+    <h3>Kiểm tra trước khi sang Phần 4</h3>
+    <div class="dapan"><span class="tde">Đạt khi</span>
+      <ul class="gon">
+        <li>Có file <code>Bang-loi-mau-loc.xlsx</code>, có cả 3 lỗi bạn đã kiểm.</li>
+        <li>File mẫu gốc không bị sửa: mở ra, ô H7 trang G1 vẫn ghi 334.</li>
+        <li>Có bản sao <code>BG_PA2_da-sua-gia.xlsx</code>: ô H12 trang G1 đã thành 326, ô H7 vẫn giữ 334 vì dòng này mã đặt nhầm.</li>
+      </ul>
+    </div>
+    <div class="hanhdong">
+      <button type="button" class="btn" data-xong-phan="3-3">Tôi đã làm xong Phần 3</button>
+      <a class="btn vien" href="#bai-3-4" data-sau-xong hidden>Sang Phần 4 →</a>
+    </div>
+  </section>
+</article>
+
+<!-- BÀI 3 · PHẦN 4 -->
+<article class="bai" id="bai-3-4" data-bai="3-4">
+  <header class="dau-bai"><span class="nhan">Bài 3 · Phần 4 · khoảng 15 phút</span><h1>Dạy AI ghi nhớ</h1>
+    <div class="tiendo"><div class="thanh"><i data-thanh-bai></i></div><span data-so-man></span></div></header>
+
+  <section class="man">
+    <div class="ketqua"><b>Sau phần này bạn có:</b>
+      <ul class="gon" style="margin-top:6px">
+        <li>Sổ quy luật hàng lọc do AI viết, gồm cả lỗi đã gặp và những lúc phải hỏi bạn.</li>
+        <li>Một Skill (kỹ năng) tên <b>bao-gia-loc</b>: lần sau chỉ cần một câu, AI tự làm báo giá đúng như hôm nay.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="man">
+    <h3>AI nhớ bằng cách nào?</h3>
+    <p>Mở đoạn chat mới là AI quên sạch những gì vừa học. Muốn AI nhớ, phải nhờ nó <b>ghi vào sổ</b> và lưu trong thư mục AI-CSKH.</p>
+    <div class="hai">
+      <button type="button" class="lat" aria-pressed="false"><span class="truoc"><b>Không ghi sổ?</b><span>Bấm để lật</span></span><span class="sau"><b>Không ghi sổ</b><span>Lần sau lại dạy từ đầu. Mỗi lần dạy một kiểu, kết quả mỗi lần một khác.</span></span></button>
+      <button type="button" class="lat" aria-pressed="false"><span class="truoc"><b>Có ghi sổ?</b><span>Bấm để lật</span></span><span class="sau"><b>Có ghi sổ</b><span>AI đọc sổ trước khi làm: nhớ quy luật, nhớ lỗi từng mắc, biết lúc nào phải hỏi bạn.</span></span></button>
+    </div>
+    <div class="note"><b>Vì sao đến cuối bài mới ghi nhớ?</b><br>Lúc mới đọc file, quy luật của AI chỉ là phỏng đoán. Đến giờ, AI đã tự tìm, được bạn sửa, đã làm báo giá thật và soát lỗi. Ghi nhớ lúc này là ghi những điều <b>đã được kiểm</b>: cả quy luật, cả lỗi sai, cách sửa, và những tình huống phải hỏi lại bạn.</div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 1. Nhờ AI ghi sổ và tạo Skill</h3>
+    <div class="lenh"><div class="dau"><span>Câu lệnh · dán vào đoạn chat chính</span><button type="button" data-chep>Chép</button></div>
+<pre>Bây giờ hãy ghi nhớ mọi thứ chúng ta đã làm trong đoạn chat này để lần sau dùng lại.
+1. Viết sổ quy luật vào file AI-CSKH > SO-TAY-AI > quy-luat-hang-loc.md (chưa có thư mục thì tạo mới), bằng tiếng Việt dễ hiểu, gồm 3 mục:
+   - Quy luật hàng hoá: mỗi thông tin nằm ở đâu trong file Augges, cách hiểu mã hàng, cách tính G4, G5, hàng nào bị loại, cách xếp các thương hiệu của cùng sản phẩm. Chỉ ghi những quy luật đã được tôi xác nhận.
+   - Lỗi hay gặp và cách sửa: những chỗ bạn từng làm sai và tôi đã sửa, các loại lỗi tìm thấy trong mẫu báo giá cũ.
+   - Tình huống phải hỏi lại tôi: những trường hợp bạn không được tự quyết.
+2. Tạo một Skill tên "bao-gia-loc" trong dự án AI-CSKH (thư mục .agents/skills/bao-gia-loc, file SKILL.md; đầu file có tên và mô tả ngắn để lần sau bạn tự nhận ra khi tôi nhờ làm báo giá lọc). Skill ghi các bước làm báo giá lọc cho KD từ một file Augges mới, đúng định dạng file Bao-gia-loc-cho-KD.xlsx đã làm, kể cả các chỗ tôi đã yêu cầu sửa. Skill phải: luôn đọc sổ quy luật trước khi làm, tự soát lỗi trước khi giao, gặp tình huống ghi trong sổ thì hỏi tôi.
+3. Làm xong, tóm tắt cho tôi sổ có những gì.</pre></div>
+    <div class="thay"><b>Bạn sẽ thấy</b>AI báo đã viết sổ và tạo Skill. Trong <code>AI-CSKH</code> có thêm thư mục <code>SO-TAY-AI</code>, bên trong là file <code>quy-luat-hang-loc.md</code>.</div>
+    <p class="nho">Thư mục <code>.agents</code> có thể bị Windows ẩn đi, bạn không thấy cũng không sao.</p>
+    <div class="neu"><b>Nếu AI báo hết lượt (quota reached) đúng lúc này</b>Bấm <b>files changed</b> dưới câu trả lời. Thấy đủ 2 file <code>quy-luat-hang-loc.md</code> và <code>SKILL.md</code> là AI đã ghi xong, bạn làm tiếp Bước 2 (đọc sổ không tốn lượt). Bước 3 cần lượt, chờ lượt mới về rồi làm.</div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 2. Đọc sổ của AI</h3>
+    <ol class="buoc">
+      <li><span>Mở thư mục <code>AI-CSKH › SO-TAY-AI</code>. Bấm chuột phải vào file <code>quy-luat-hang-loc.md</code>, chọn <b>Open with</b> (Mở bằng) rồi chọn <b>Notepad</b>.</span></li>
+      <li><span>Đọc đủ 3 mục. Tìm xem có quy tắc tính G4, G5 từ Ghi chú, quy tắc bỏ hàng giá 0, và các câu trả lời bạn đã đưa ở Phần 1 không.</span></li>
+      <li><span>Thiếu điều gì bạn đã dạy thì nhắn AI: "Sổ còn thiếu [điều đó], ghi thêm giúp tôi."</span></li>
+    </ol>
+    <div class="thay"><b>Bạn sẽ thấy</b>Một file chữ, chia 3 mục rõ ràng. Đây là "trí nhớ" của AI về hàng lọc. Bạn đọc hiểu được hết.</div>
+  </section>
+
+  <section class="man">
+    <h3>Bước 3. Kiểm trí nhớ của AI</h3>
+    <p><span class="nhan-muc">Việc này là gì?</span> Bạn mở đoạn chat mới, nơi AI không còn nhớ gì về hôm nay, nhờ nó làm dữ liệu báo giá cho 10 mã. Không dạy lại gì, rồi xem nó có tự làm đúng không.</p>
+    <ol class="buoc">
+      <li><span>Bấm <span class="nut">New Conversation</span> (Đoạn chat mới). Kiểm vẫn ở dự án <b>AI-CSKH</b>.</span></li>
+      <li><span>Dán câu lệnh ngắn dưới đây. Để ý: không dạy lại quy luật nào.</span></li>
+    </ol>
+    <div class="lenh"><div class="dau"><span>Câu lệnh · dán vào đoạn chat MỚI</span><button type="button" data-chep>Chép</button></div>
+<pre>Chọn 10 mã bất kỳ trong file "Augges-nhom-loc-T10.xls" (AI-CSKH > DAU-VAO > BAI-3), cho tôi dữ liệu báo giá lọc cho KD của 10 mã đó, trang G1.
+Trình bày thành bảng ngay trong chat, không cần tạo file. Không xoá, không sửa file nào.</pre></div>
+    <div class="thay"><b>Bạn sẽ thấy</b>AI nhắc tới Skill <b>bao-gia-loc</b> hoặc sổ quy luật, rồi đưa một bảng 10 dòng, đủ 14 cột như file báo giá cho KD.</div>
+    <div class="neu"><b>Nếu AI hỏi lại từ đầu như chưa học gì</b>Gửi thêm: "Hãy dùng Skill bao-gia-loc và đọc sổ quy luật trong thư mục SO-TAY-AI." Vẫn không được thì chụp màn hình gửi anh Tú.</div>
+    <p>Kiểm nhanh: mở file <code>Bao-gia-loc-cho-KD.xlsx</code> trong <code>AI-CSKH › KET-QUA › BAI-3</code>, bấm <b>Ctrl + F</b>, tìm 2 đến 3 mã trong bảng của AI, so giá từng cột.</p>
+    <details class="dapan-an"><summary>Xem đáp án (sau khi AI làm xong)</summary><div>
+      <div class="bang"><table>
+        <tr><th>Kiểm</th><th>Đáp án đúng</th></tr>
+        <tr><td>Số cột</td><td>Đủ 14 cột, đúng thứ tự: Tên hàng, Mã hàng, Donaldson, Sakura, Chính hãng, Thương hiệu, ĐVT, SL/thùng, Giá, G4, G5, G6, Model máy, Quy cách</td></tr>
+        <tr><td>Giá</td><td>Ghi theo nghìn đồng, khớp với file <code>Bao-gia-loc-cho-KD.xlsx</code></td></tr>
+        <tr><td>Mã được chọn</td><td>Không có mã giá 0, không có mã cũ (161, 167…) đã có mã mới 6F…</td></tr>
+        <tr><td>G4, G5</td><td>Lấy từ Augges, Augges để 0 thì tính từ Ghi chú, giống hệt file cho KD</td></tr>
+      </table></div>
+      <p class="nho">Cả 4 dòng đều đúng là AI đã nhớ bài, dù đây là đoạn chat mới.</p>
+    </div></details>
+  </section>
+
+  <section class="man">
+    <h3>Bài học rút ra</h3>
+    <div class="thenho">
+      <div><b>Cho AI không gian học</b><span>Đưa tài liệu, kể bối cảnh, không đọc sẵn quy luật.</span></div>
+      <div><b>Đòi bằng chứng</b><span>Quy luật đúng trên bao nhiêu mã, ngoại lệ ở đâu.</span></div>
+      <div><b>Bạn là người kiểm</b><span>Kiểm vài mã bằng mắt, trả lời câu AI hỏi bằng kinh nghiệm nghề.</span></div>
+      <div><b>Nhờ AI soát lỗi</b><span>Cả file người làm lẫn file AI làm. AI tìm, bạn quyết.</span></div>
+      <div><b>Ghi nhớ khi đã chuẩn</b><span>Học xong, sửa xong mới cho AI ghi sổ và tạo Skill.</span></div>
+      <div><b>Dạy thêm thì ghi sổ</b><span>Mỗi lần dạy AI điều mới, dặn thêm: "Ghi điều này vào sổ quy luật."</span></div>
+    </div>
+  </section>
+
+  <section class="man" data-can-ontap="3-4">
+    <h3>Ôn tập</h3>
+    <p>Trả lời đúng cả 5 câu để mở bước cuối.</p>
+    <form class="ontap" data-ontap="3-4"></form>
+  </section>
+
+  <section class="man">
+    <h3>Bước cuối. Nhờ AI tổng kết bài học</h3>
+    <ol class="buoc">
+      <li><span>Quay lại <b>đoạn chat chính</b> của Bài 3 (bấm vào nó ở cột trái). Chép câu lệnh dưới đây, dán vào ô chat rồi bấm <b>Enter</b>.</span></li>
+      <li><span>AI trả lời xong, bôi đen toàn bộ câu trả lời, bấm <b>Ctrl + C</b> để chép.</span></li>
+      <li><span>Bấm vào ô trống bên dưới, bấm <b>Ctrl + V</b> để dán, rồi bấm <b>Hoàn thành Bài 3</b>.</span></li>
+    </ol>
+    <div class="lenh"><div class="dau"><span>Câu lệnh · dán vào đoạn chat chính</span><button type="button" data-chep>Chép</button></div>
+<pre>Tôi vừa học xong Bài 3: cho bạn tự học quy luật hàng nhóm lọc từ file Augges, làm báo giá 3 trang cho KD và sửa file bằng lời, nhờ bạn soát lỗi mẫu báo giá cũ, rồi dạy bạn ghi nhớ bằng sổ quy luật và Skill.
+Hãy tổng kết những điều tôi đã học trong bài này, gồm cả cách hướng dẫn bạn tự học, cách kiểm kết quả và cách giúp bạn ghi nhớ.
+Viết 5 đến 7 gạch đầu dòng ngắn, bằng tiếng Việt dễ hiểu.</pre></div>
+    <label for="o-tong-ket-3" class="nhan-muc">Dán câu trả lời của AI vào đây để hoàn thành Bài 3</label>
+    <textarea id="o-tong-ket-3" class="o-dan" data-tong-ket="3-4" data-bai-so="3" placeholder="Bấm vào đây rồi bấm Ctrl + V"></textarea>
+    <div class="hanhdong">
+      <button type="button" class="btn" data-hoan-thanh disabled>Hoàn thành Bài 3</button>
+      <span class="nho" data-goi-y>Dán câu trả lời của AI vào ô trên để mở nút.</span>
+    </div>
+  </section>
+</article>
+
+<footer class="cuoi">Trợ lý AI cho CSKH · Phúc Long · Bản 10/12/2026. Thấy hướng dẫn chưa khớp với màn hình thật, chụp màn hình gửi anh Tú để cập nhật.</footer>
+</main>
+</div>
+
+<dialog class="chuc-mung" id="chuc-mung" aria-labelledby="cm-tde">
+  <img src="anh-khoa-hoc/well-done.png" alt="Hình nhân vật xanh cầm hai lá cờ, chữ Well done">
+  <h2 id="cm-tde">Chúc mừng bạn đã hoàn thành Bài 1</h2>
+  <div class="goi-mo">
+    <b id="cm-hoi">Bạn có biết mình đã quên gì không?</b>
+    <span id="cm-goi">Bạn đã thử so sánh báo cáo của AI với dữ liệu thật trong file chưa?</span>
+  </div>
+  <p class="xem-them" id="cm-luot" hidden>Antigravity miễn phí tặng bạn một lượng lượt dùng mỗi tuần, hết tuần là mất. Cố gắng dùng hết lượt mỗi tuần để AI làm giúp việc thật nhé.</p>
+  <p class="xem-them" id="cm-video">Muốn tìm hiểu thêm? Rảnh rỗi hãy xem video sau: <a href="https://www.youtube.com/watch?v=fRjylA0vPwM" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=fRjylA0vPwM</a></p>
+  <form method="dialog"><button class="btn" value="dong" autofocus>Đóng</button></form>
+</dialog>
+<canvas id="phao" popover="manual" aria-hidden="true"></canvas>
+
+<script>
+(function () {
+  var ONTAP = {
+    '1-2': [
+      { h: 'Hộp hỏi quyền hiện lên, bạn chưa hiểu các lựa chọn. Bạn làm gì?', d: ['B'], a: { A: 'Bấm Submit cho nhanh, trợ lý tự biết làm', B: 'Chụp màn hình, mở New Conversation (Đoạn chat mới), dán ảnh hỏi AI, đọc hiểu rồi quay lại chọn phương án phù hợp nhất', C: 'Gõ câu hỏi ngay trong đoạn chat đang chờ', D: 'Chọn bừa 1 phương án' }, g: 'Gõ vào đoạn chat đang chờ thì tin nhắn chỉ nằm xếp hàng, không ai trả lời.' },
+      { h: 'Nếu có các vấn đề về kỹ thuật, ngoại ngữ không hiểu thì nên làm gì?', d: ['C'], a: { A: 'Tra Google', B: 'Hỏi Trưởng phòng', C: 'Chụp màn hình và hỏi trực tiếp AI', D: 'Dừng không làm nữa, bỏ ra ngoài khóc' }, g: 'AI giải thích ngay đúng chỗ bạn đang vướng, bằng tiếng Việt.' },
+      { h: 'Bạn lỡ bấm gửi khi câu lệnh chưa viết xong. Bạn làm gì?', d: ['B'], a: { A: 'Ngồi chờ trợ lý làm xong rồi tính', B: 'Bấm nút dừng màu đỏ, rồi gửi lại câu lệnh đầy đủ', C: 'Tắt phần mềm, mở lại từ đầu' }, g: 'Nút dừng màu đỏ nằm ở góc phải ô chat khi trợ lý đang làm.' },
+      { h: 'Model nào phòng CSKH dùng cho việc hằng ngày?', d: ['A'], a: { A: 'Gemini 4 Hydrogen, mức Medium', B: 'Gemini 3.8 Flash (Leaving Soon)', C: 'Gemini 4 Neon (Paid Pro)', D: 'Claude Opus 4.6 (Thinking)' }, g: 'Model ghi Leaving Soon hoặc Notice có thể sớm không còn, Paid Pro phải trả phí.' },
+      { h: 'Chế độ an toàn nào phù hợp với người mới?', d: ['A'], a: { A: 'Request Review (Xin duyệt)', B: 'Turbo (Tăng tốc)' }, g: 'Turbo cho trợ lý tự chạy mọi lệnh, kể cả lệnh xoá file.' }
+    ],
+    '2-2': [
+      { h: 'Trợ lý AI trong máy làm được những gì?', nhieu: true, d: ['A', 'C', 'D', 'F'], a: { A: 'Tự đọc file ngay trong thư mục trên máy của bạn, không cần tải lên', B: 'Luôn tính đúng tuyệt đối, không bao giờ sai số liệu', C: 'Tự tạo, đổi tên, di chuyển hàng trăm file trên máy của bạn', D: 'Tự cài thêm công cụ cần thiết sau khi được bạn cho phép', E: 'Tự hiểu bạn muốn gì mà không cần dặn chi tiết', F: 'Làm liền một mạch: đọc, lọc, lưu đúng chỗ, rồi báo lại' }, g: 'Trợ lý làm nhanh nhưng vẫn có thể sai, và chỉ làm đúng khi bạn dặn rõ.' },
+      { h: 'Cần giữ thói quen nào khi làm việc với trợ lý?', nhieu: true, d: ['B', 'C', 'E', 'F'], a: { A: 'Thấy trợ lý làm nhanh thì lấy kết quả dùng luôn', B: 'Tự đọc kỹ câu lệnh một lượt trước khi dán', C: 'Nói rõ việc gì, file ở đâu, lưu kết quả vào đâu', D: 'Kết quả chưa ưng thì bỏ, quay về làm tay cho nhanh', E: 'Mở kiểm 2 đến 3 mẫu trước khi dùng kết quả', F: 'Chưa ưng chỗ nào thì nói rõ chỗ đó để trợ lý làm lại' }, g: 'Kiểm vài mẫu và chỉ rõ chỗ sai là cách nhanh nhất để có kết quả đúng.' },
+      { h: 'Khi giao việc cho trợ lý, cần dặn những gì?', nhieu: true, d: ['A', 'C', 'D', 'F'], a: { A: 'Nhờ trợ lý làm phần kỹ thuật và giải thích dễ hiểu, vì mình không rành công nghệ', B: 'Giao thật chung chung để trợ lý tự sáng tạo cách làm', C: 'Ưu tiên cách làm miễn phí hoặc ít tốn kém', D: 'Không xoá file, không đụng vào file ngoài thư mục được giao', E: 'Cho trợ lý toàn quyền xoá bớt file cũ cho máy gọn', F: 'Chỗ nào không đọc thấy thì ghi "không thấy", không tự đoán' }, g: 'Đây chính là các câu bạn đã dán trong Bài 2.' },
+      { h: 'Danh sách có 2 dòng: "Phạm Thu Dung, 0912 111 222, dung@example.com" và "Pham Thu Dung, 0987 333 444, dung@example.com" (cùng email). Theo quy tắc của bài, đây là:', d: ['A'], a: { A: 'Một người, vì cùng email', B: 'Hai người, vì khác số điện thoại', C: 'Hai người, vì một dòng viết không dấu' }, g: 'Cùng số điện thoại hoặc cùng email là một người, tên viết khác vẫn vậy.' },
+      { h: 'Trợ lý làm rất nhanh nhưng có ô sai số liệu. Bạn làm gì?', d: ['C'], a: { A: 'Thôi không dùng trợ lý nữa, quay về làm tay cho chắc', B: 'Lỗi là của trợ lý nên mình không phải chịu trách nhiệm', C: 'Mình chịu trách nhiệm cuối: tự kiểm lại và chỉ rõ chỗ sai để trợ lý sửa', D: 'Cứ dùng luôn, sai một chút cũng không sao' }, g: 'Người chịu trách nhiệm với kết quả cuối cùng vẫn là bạn.' }
+    ],
+    '3-4': [
+      { h: 'Muốn AI tự tìm ra quy luật hàng hoá, bạn nên làm gì?', nhieu: true, d: ['A', 'C', 'D'], a: { A: 'Đưa file thật và kể bối cảnh: ai dùng kết quả, họ cần thông tin gì', B: 'Đọc sẵn hết quy luật để AI chép lại', C: 'Đòi bằng chứng: quy luật đúng trên bao nhiêu mã, ngoại lệ ở mã nào', D: 'Dặn AI chỗ nào chưa chắc thì hỏi lại', E: 'Bảo AI cứ đoán cho nhanh, sai thì sửa sau' }, g: 'Cho tài liệu, kể bối cảnh, đòi bằng chứng, trả lời câu hỏi: đó là cho AI không gian để học.' },
+      { h: 'Một mã có G3 = 78 (nghìn đồng), Ghi chú "10-19=4;20=6", Augges để G4, G5 bằng 0. G4 và G5 là bao nhiêu?', d: ['A'], a: { A: 'G4 = 74, G5 = 72', B: 'G4 = 74, G5 = 68', C: 'G4 = 4, G5 = 6', D: 'Để trống vì Augges ghi 0' }, g: 'G4 = G3 trừ số đứng trước, G5 = G3 trừ số đứng sau: 78 − 4 = 74, 78 − 6 = 72.' },
+      { h: 'AI soát mẫu báo giá và thấy một dòng ghi "Bộ lọc gió" nhưng mã lại là của vỏ lọc. Bạn làm gì?', d: ['B'], a: { A: 'Bảo AI tự đổi sang mã bộ lọc cho xong', B: 'Giữ trong bảng lỗi, gửi người phụ trách mẫu kiểm', C: 'Bỏ qua vì chỉ là một dòng', D: 'Xoá dòng đó khỏi mẫu' }, g: 'AI tìm lỗi, còn lỗi cần hiểu nghề thì người phụ trách quyết.' },
+      { h: 'Vì sao đến cuối bài mới nhờ AI ghi nhớ?', d: ['C'], a: { A: 'Cho nhanh, đỡ mất thời gian', B: 'Vì AI chỉ ghi nhớ được một lần', C: 'Vì lúc đó quy luật đã được kiểm và sửa, AI nhớ được cả lỗi sai, cách sửa và những lúc phải hỏi lại', D: 'Không có lý do gì, ghi lúc nào cũng như nhau' }, g: 'Ghi nhớ điều đã được kiểm, không ghi điều AI phỏng đoán lúc đầu.' },
+      { h: 'Ở đoạn chat mới, AI làm đúng báo giá lọc mà bạn không phải dạy lại. Nhờ đâu?', d: ['B'], a: { A: 'AI tự nhớ mọi đoạn chat cũ', B: 'Sổ quy luật và Skill bao-gia-loc đã lưu trong thư mục AI-CSKH', C: 'Nhờ may mắn', D: 'Nhờ đổi sang model trả phí' }, g: 'Mở đoạn chat mới là AI quên. Sổ và Skill là trí nhớ của AI, bạn đọc và sửa được.' }
+    ]
+  };
+  // Nội dung pop-up chúc mừng theo từng bài
+  var CHUC_MUNG = {
+    '1': { hoi: 'Bạn có biết mình đã quên gì không?', goi: 'Bạn đã thử so sánh báo cáo của AI với dữ liệu thật trong file chưa?', video: true },
+    '2': { hoi: 'Việc nào ở phòng CSKH có thể giao cho trợ lý?', goi: 'Thử nghĩ một việc giấy tờ lặp lại hằng tuần, ví dụ gửi báo giá cho nhiều khách hay gom ảnh khách gửi qua Zalo vào đúng thư mục.', video: false },
+    '3': { hoi: 'Nhóm hàng nào bạn muốn AI học tiếp?', goi: 'Bài tập tự làm, không bắt buộc, làm khi bạn đã quen: chọn một nhóm hàng khác, cho AI học quy luật, làm báo giá, soát lỗi rồi ghi sổ như Bài 3.', video: false, luot: true }
+  };
+  var DO_DAI_TOI_THIEU = 120;
+
+  // Pháo giấy bắn từ hai góc dưới, giống app Sổ tay
+  function phaoGiay() {
+    var cv = document.getElementById('phao');
+    if (!cv) return;
+    try { if (cv.showPopover) { if (cv.matches(':popover-open')) cv.hidePopover(); cv.showPopover(); } } catch (e) {}
+    var ctx = cv.getContext('2d'), W = cv.width = innerWidth, H = cv.height = innerHeight;
+    var MAU = ['#e5484d', '#f2a516', '#1f9d63', '#6d28d9', '#f97316', '#0ea5e9', '#ec4899'];
+    var ht = [];
+    for (var i = 0; i < 180; i++) {
+      var tuTrai = i % 2 === 0, goc = (tuTrai ? -60 : -120) * Math.PI / 180 + (Math.random() - .5) * .9, toc = 9 + Math.random() * 9;
+      ht.push({ x: tuTrai ? 0 : W, y: H * .7, vx: Math.cos(goc) * toc, vy: Math.sin(goc) * toc, r: Math.random() * 6.28,
+                vr: (Math.random() - .5) * .3, w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, c: MAU[i % MAU.length] });
+    }
+    var bd = performance.now();
+    (function ve(t) {
+      ctx.clearRect(0, 0, W, H);
+      ht.forEach(function (p) {
+        p.vy += .22; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+        ctx.fillRect(-p.w / 2, -p.h / 2 * Math.abs(Math.cos(p.r * 2)), p.w, p.h * Math.abs(Math.cos(p.r * 2)) + 1); ctx.restore();
+      });
+      if (t - bd < 4000) requestAnimationFrame(ve); else { ctx.clearRect(0, 0, W, H); try { cv.hidePopover(); } catch (e) {} }
+    })(bd);
+  }
+
+  var KEY = 'khoa-tro-ly-ai-cskh-v3';
+  var luu = { xong: {}, man: {}, ontap: {} };
+  try { var doc = JSON.parse(localStorage.getItem(KEY)); if (doc && doc.xong && doc.man) { luu = doc; luu.ontap = luu.ontap || {}; } } catch (e) {}
+  function ghi() { try { localStorage.setItem(KEY, JSON.stringify(luu)); } catch (e) {} }
+
+  var cacBai = [].slice.call(document.querySelectorAll('.bai'));
+  var TONG = cacBai.length;
+  var cacLien = [].slice.call(document.querySelectorAll('#dsbai a'));
+
+  function capNhatKhoa(dang) {
+    var n = cacBai.filter(function (b) { return luu.xong[b.getAttribute('data-bai')]; }).length;
+    document.getElementById('thanh-khoa').style.width = (n / TONG * 100) + '%';
+    document.getElementById('so-khoa').textContent = n + '/' + TONG + ' phần';
+    cacLien.forEach(function (a, i) {
+      var b = a.getAttribute('data-bai');
+      var xong = !!luu.xong[b];
+      a.classList.toggle('xong', xong);
+      a.classList.toggle('dang', b === String(dang));
+      a.querySelector('.so').textContent = xong ? '✓' : String(i + 1);
+      if (b === String(dang)) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+
+  function hienMan(bai, soMan, cuon) {
+    var dsMan = [].slice.call(bai.querySelectorAll('.man'));
+    soMan = Math.max(1, Math.min(soMan, dsMan.length));
+    dsMan.forEach(function (m, i) { m.classList.toggle('hien', i < soMan); });
+    bai.querySelectorAll('.tiep').forEach(function (t) { t.hidden = true; });
+    var cuoi = dsMan[soMan - 1];
+    var nutTiep = cuoi.querySelector('.tiep');
+    var khoa = cuoi.getAttribute('data-can-ontap');
+    if (nutTiep && !(khoa && !luu.ontap[khoa])) nutTiep.hidden = false;
+    bai.querySelector('[data-thanh-bai]').style.width = (soMan / dsMan.length * 100) + '%';
+    bai.querySelector('[data-so-man]').textContent = soMan + ' / ' + dsMan.length;
+    luu.man[bai.getAttribute('data-bai')] = soMan;
+    ghi();
+    if (cuon) cuoi.scrollIntoView({ block: 'start' });
+  }
+
+  // Nút Tiếp tục cho mọi màn trừ màn cuối
+  cacBai.forEach(function (bai) {
+    var dsMan = [].slice.call(bai.querySelectorAll('.man'));
+    dsMan.forEach(function (m, i) {
+      if (i === dsMan.length - 1) return;
+      var o = document.createElement('div'); o.className = 'tiep'; o.hidden = true;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = 'Tiếp tục →';
+      b.addEventListener('click', function () { hienMan(bai, i + 2, true); });
+      o.appendChild(b); m.appendChild(o);
+    });
+  });
+
+  function moBai(so, cuon) {
+    var bai = document.getElementById('bai-' + so) || cacBai[0];
+    so = bai.getAttribute('data-bai');
+    cacBai.forEach(function (x) { x.classList.toggle('mo', x === bai); });
+    hienMan(bai, luu.man[so] || 1, false);
+    capNhatKhoa(so);
+    if (cuon) window.scrollTo(0, 0);
+  }
+
+  // Nút "Tôi đã làm xong Phần ..."
+  document.querySelectorAll('[data-xong-phan]').forEach(function (nut) {
+    var so = nut.getAttribute('data-xong-phan');
+    var sau = nut.parentNode.querySelector('[data-sau-xong]');
+    function daXong() { nut.textContent = 'Đã xong ✓'; if (sau) sau.hidden = false; }
+    if (luu.xong[so]) daXong();
+    nut.addEventListener('click', function () { luu.xong[so] = true; ghi(); capNhatKhoa(so); daXong(); });
+  });
+
+  // Phần ôn tập
+  document.querySelectorAll('[data-ontap]').forEach(function (form) {
+    var so = form.getAttribute('data-ontap');
+    var cau = ONTAP[so];
+    var man = form.closest('.man');
+    cau.forEach(function (c, i) {
+      var fs = document.createElement('fieldset');
+      var lg = document.createElement('legend');
+      lg.textContent = 'Câu ' + (i + 1) + '. ' + c.h + ' ';
+      if (c.nhieu) { var em = document.createElement('i'); em.textContent = '(chọn tất cả đáp án đúng)'; lg.appendChild(em); }
+      fs.appendChild(lg);
+      Object.keys(c.a).forEach(function (k) {
+        var id = 'q' + so + '-' + (i + 1) + '-' + k;
+        var lb = document.createElement('label'); lb.setAttribute('for', id);
+        var ip = document.createElement('input'); ip.type = c.nhieu ? 'checkbox' : 'radio'; ip.name = 'q' + so + '-' + (i + 1); ip.id = id; ip.value = k;
+        var sp = document.createElement('span'); sp.textContent = k + '. ' + c.a[k];
+        lb.appendChild(ip); lb.appendChild(sp); fs.appendChild(lb);
+      });
+      var ph = document.createElement('div'); ph.className = 'phanhoi'; ph.hidden = true; fs.appendChild(ph);
+      form.appendChild(fs);
+    });
+    var hd = document.createElement('div'); hd.className = 'hanhdong';
+    var kt = document.createElement('button'); kt.type = 'submit'; kt.className = 'btn'; kt.textContent = 'Kiểm tra';
+    hd.appendChild(kt);
+    var ketLuan = document.createElement('span'); ketLuan.className = 'nho'; ketLuan.setAttribute('role', 'status'); hd.appendChild(ketLuan);
+    form.appendChild(hd);
+    if (luu.ontap[so]) ketLuan.textContent = 'Bạn đã trả lời đúng cả ' + cau.length + ' câu.';
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var dungHet = true;
+      form.querySelectorAll('fieldset').forEach(function (fs, i) {
+        var chon = [].slice.call(fs.querySelectorAll('input:checked')).map(function (x) { return x.value; }).sort().join();
+        var dung = chon === cau[i].d.slice().sort().join();
+        var ph = fs.querySelector('.phanhoi');
+        ph.hidden = false;
+        ph.className = 'phanhoi ' + (dung ? 'dung' : 'sai');
+        ph.textContent = dung ? 'Đúng. ' + cau[i].g : 'Chưa đúng, bạn thử chọn lại.';
+        if (!dung) dungHet = false;
+      });
+      if (dungHet) {
+        luu.ontap[so] = true; ghi();
+        ketLuan.textContent = 'Đúng cả ' + cau.length + ' câu. Bấm Tiếp tục để sang bước cuối.';
+        var t = man.querySelector('.tiep'); if (t) t.hidden = false;
+      } else {
+        ketLuan.textContent = 'Sửa các câu chưa đúng rồi bấm Kiểm tra lại.';
+      }
+    });
+  });
+
+  // Ô dán tổng kết và pop-up chúc mừng
+  var hop = document.getElementById('chuc-mung');
+  luu.tk = luu.tk || {};
+  if (luu.tongKet && !luu.tk['1-2']) luu.tk['1-2'] = luu.tongKet; // giữ bài đã dán ở bản trước
+  document.querySelectorAll('[data-tong-ket]').forEach(function (oDan) {
+    var phan = oDan.getAttribute('data-tong-ket'), soBai = oDan.getAttribute('data-bai-so');
+    var man = oDan.closest('.man');
+    var nutHT = man.querySelector('[data-hoan-thanh]'), goiY = man.querySelector('[data-goi-y]');
+    function kiemODan() {
+      var du = oDan.value.trim().length >= DO_DAI_TOI_THIEU;
+      nutHT.disabled = !du;
+      goiY.textContent = du ? 'Đã đủ. Bấm Hoàn thành Bài ' + soBai + '.' : 'Dán câu trả lời của AI vào ô trên để mở nút.';
+    }
+    if (luu.tk[phan]) oDan.value = luu.tk[phan];
+    oDan.addEventListener('input', function () { luu.tk[phan] = oDan.value; ghi(); kiemODan(); });
+    kiemODan();
+    nutHT.addEventListener('click', function () {
+      luu.xong[phan] = true; ghi(); capNhatKhoa(phan);
+      var nd = CHUC_MUNG[soBai];
+      document.getElementById('cm-tde').textContent = 'Chúc mừng bạn đã hoàn thành Bài ' + soBai;
+      document.getElementById('cm-hoi').textContent = nd.hoi;
+      document.getElementById('cm-goi').textContent = nd.goi;
+      document.getElementById('cm-video').hidden = !nd.video;
+      document.getElementById('cm-luot').hidden = !nd.luot;
+      if (hop && hop.showModal) hop.showModal(); else alert('Chúc mừng bạn đã hoàn thành Bài ' + soBai);
+      phaoGiay();
+    });
+  });
+
+  // Thẻ lật
+  document.querySelectorAll('.lat').forEach(function (t) {
+    t.addEventListener('click', function () {
+      t.setAttribute('aria-pressed', t.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    });
+  });
+
+  // Nút chép câu lệnh
+  document.querySelectorAll('[data-chep]').forEach(function (nut) {
+    nut.addEventListener('click', function () {
+      var el = nut.closest('.lenh').querySelector('pre');
+      var xong = function () { nut.textContent = 'Đã chép'; setTimeout(function () { nut.textContent = 'Chép'; }, 1800); };
+      var loi = function () {
+        var r = document.createRange(); r.selectNodeContents(el);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        nut.textContent = 'Bấm Ctrl + C'; setTimeout(function () { nut.textContent = 'Chép'; }, 2500);
+      };
+      try { navigator.clipboard.writeText(el.textContent).then(xong, loi); } catch (e) { loi(); }
+    });
+  });
+
+  function theoDiaChi(cuon) { var m = /^#bai-(\d+-\d+)$/.exec(location.hash); moBai(m ? m[1] : '1-1', cuon); }
+  window.addEventListener('hashchange', function () { theoDiaChi(true); });
+  theoDiaChi(false);
+  // Tuyết rơi khi bật theme Giáng Sinh
+  if (document.documentElement.classList.contains('noel')) {
+    var tuyet = document.createElement('div'); tuyet.className = 'tuyet'; tuyet.setAttribute('aria-hidden', 'true');
+    for (var k = 0; k < 45; k++) {
+      var bong = document.createElement('i'), co = 3 + Math.random() * 5;
+      bong.style.cssText = 'left:' + (Math.random() * 100) + 'vw;width:' + co + 'px;height:' + co + 'px;animation-duration:' + (9 + Math.random() * 12) + 's;animation-delay:-' + (Math.random() * 20) + 's;--lech:' + (Math.random() * 80 - 40) + 'px';
+      tuyet.appendChild(bong);
+    }
+    document.body.appendChild(tuyet);
+    var day = document.createElement('div'); day.className = 'day-den'; day.setAttribute('aria-hidden', 'true');
+    var MAU_DEN = ['#ff3b3b', '#ffd23f', '#2ecc71', '#3fa9ff', '#ff7ad9', '#ff9f1a'];
+    for (var x = 22, j = 0; x < 3000; x += 44, j++) {
+      var den = document.createElement('i');
+      den.style.cssText = 'left:' + x + 'px;--c:' + MAU_DEN[j % MAU_DEN.length] + ';animation-delay:-' + ((j * 0.37) % 1.6).toFixed(2) + 's';
+      day.appendChild(den);
+    }
+    document.body.insertBefore(day, document.body.firstChild);
+  }
+})();
+</script>
